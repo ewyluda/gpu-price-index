@@ -1,25 +1,24 @@
 {
- "as_of": "2026-11-28",
+ "as_of": "2026-11-29",
  "generator": "claude",
  "model": "claude-opus-5-5",
  "usage": {
   "requests": 1,
   "input_tokens": 2316,
-  "output_tokens": 839,
-  "usd": 0.026,
+  "output_tokens": 997,
+  "usd": 0.0292,
   "models": [
    "claude-opus-5-5"
   ],
-  "month_to_date_usd": 0.5558
+  "month_to_date_usd": 0.585
  },
- "headline": "B200 edges up +1% on neocloud strength while H200 and L40S indexes hold flat over seven days.",
+ "headline": "Headline indexes look mostly flat, but marketplace prices and B200 neocloud rates are firming underneath.",
  "bullets": [
-  "B200's market index rose +1% to $8.60 over 7 days, led by neocloud +6% and marketplace +3% while hyperscaler pricing held at +0%.",
-  "H200's index was unchanged at $5.40 (+0%), but its marketplace median climbed +6% to $4.33, with RunPod Community Cloud cheapest at $3.59.",
-  "L40S's index was +0% at $1.50 despite a +5% marketplace move to $0.77, while the A100 80GB SXM marketplace median slipped -2% to $1.28.",
-  "Across all 11 tracked GPUs, H100 PCIe offers the best price-performance at $3.60 per PFLOP-hour, with MI300X close behind at $3.62.",
-  "H100 NVL carries the widest hyperscaler premium at +184%; among headline GPUs, H100 SXM stands at +140%, with a hyperscaler median of $10.68 versus a neocloud median of $4.45."
+  "B200's market index rose +1% to $8.60, but its neocloud median jumped +6% to $8.50 while the hyperscaler median held at +0% ($14.12).",
+  "Marketplace medians climbed beneath flat +0% indexes: A100 80GB SXM +7% ($1.36), H200 +5% ($4.42), H100 SXM +5% ($2.33) and L40S +3% ($0.76).",
+  "H100 PCIe offers the best price-performance of the 11 tracked GPUs at $3.60 per PFLOP-hour, with MI300X close behind at $3.62 and B200 at $3.82.",
+  "Hyperscaler premiums remain wide: H100 NVL has the widest at +184%, and H100 SXM's hyperscaler median of $10.68 is +140% above its $4.45 neocloud median."
  ],
- "watch": "Watch whether B200's +6% neocloud move spreads into hyperscaler pricing, which held at +0% this week.",
+ "watch": "Watch whether the +5% to +7% marketplace gains on H100 SXM, H200 and A100 80GB SXM start pulling up their neocloud medians, which held at +0% this week.",
  "fact_checked": true
 }

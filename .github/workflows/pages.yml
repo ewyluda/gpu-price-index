@@ -22,7 +22,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -31,7 +31,16 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      # deploy-pages intermittently can't find the artifact uploaded seconds earlier
+      # ("Fetching artifact metadata failed", 2026-11-24, 11-25 and 11-30); a re-run
+      # minutes later succeeded each time. Try once more after a pause before failing.
       - id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - id: retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
 
   # A failed deploy leaves the live dashboard showing stale data while the collection

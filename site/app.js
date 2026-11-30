@@ -332,15 +332,24 @@ function renderHistory() {
   }
 
   // Coverage changes: providers joining or leaving shift the level, not the price.
+  // Labels are drawn over every marker line, and one that would collide with an earlier
+  // label steps down below it, so a cluster reads top to bottom in date order. A label
+  // that would run past the plot sits left of its line.
   const events = Object.fromEntries((state.snap.coverage_changes ?? []).map((e) => [e.date, e]));
-  dates.forEach((d, i) => {
-    const e = events[d];
-    if (!e || n < 2) return;
+  const marked = n < 2 ? [] : dates.flatMap((d, i) => (events[d] ? [[i, events[d]]] : []));
+  for (const [i] of marked) el("line", { x1: x(i), x2: x(i), y1: top, y2: height - bottom, class: "marker" }, svg);
+  const rowEnds = [];
+  for (const [i, e] of marked) {
     const net = e.added.length - e.removed.length;
-    el("line", { x1: x(i), x2: x(i), y1: top, y2: height - bottom, class: "marker" }, svg);
-    el("text", { x: x(i) + 5, y: top + 11, class: "label-2" }, svg).textContent =
-      `${net >= 0 ? "+" : ""}${net} provider${Math.abs(net) === 1 ? "" : "s"}`;
-  });
+    const label = el("text", { class: "label-2 marker-label" }, svg);
+    label.textContent = `${net >= 0 ? "+" : ""}${net} provider${Math.abs(net) === 1 ? "" : "s"}`;
+    const w = label.getComputedTextLength();
+    const lx = x(i) + 5 + w > width - right ? x(i) - 5 - w : x(i) + 5;
+    const row = rowEnds.findLastIndex((end) => lx <= end + 6) + 1;
+    rowEnds[row] = lx + w;
+    label.setAttribute("x", lx);
+    label.setAttribute("y", top + 11 + row * 14);
+  }
   const coverageNote = (d) => {
     const e = events[d];
     if (!e) return "";

@@ -196,6 +196,7 @@ p { margin: 0; }
 .chart text { fill: var(--muted); font: 12px var(--sans); font-variant-numeric: tabular-nums; }
 .chart .label { fill: var(--ink); font-weight: 600; }
 .chart .label-2 { fill: var(--ink-2); }
+.chart .marker-label { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
 .chart .gridline { stroke: var(--grid); stroke-width: 1; }
 .chart .axisline { stroke: var(--axis); stroke-width: 1; }
 .chart .connector { stroke: var(--axis); stroke-width: 2; stroke-linecap: round; }

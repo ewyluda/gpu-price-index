@@ -2,7 +2,7 @@
  "as_of": "2026-11-29",
  "first_date": "2026-09-29",
  "days_of_history": 62,
- "methodology_version": "1.6",
+ "methodology_version": "1.7",
  "observations": 624,
  "providers": [
   "AWS",
@@ -74,7 +74,7 @@
      "value": 20.57,
      "n_providers": 2,
      "change_7d": 0.0,
-     "change_30d": 0.25
+     "change_30d": 0.0
     },
     "neocloud": {
      "value": 9.23,
@@ -98,6 +98,82 @@
    "hyperscaler_premium": 1.23,
    "usd_per_pflop_hour": 4.22,
    "usd_per_gb_hour": 0.03299,
+   "coverage_changes": [
+    {
+     "date": "2026-10-04",
+     "added": [
+      "Hyperstack",
+      "Nebius"
+     ],
+     "removed": [],
+     "regions_added": [],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-10-05",
+     "added": [
+      "Oracle Cloud"
+     ],
+     "removed": [],
+     "regions_added": [],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-10-16",
+     "added": [
+      "Crusoe"
+     ],
+     "removed": [],
+     "regions_added": [],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-10-22",
+     "added": [],
+     "removed": [
+      "Crusoe"
+     ],
+     "regions_added": [],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-10-23",
+     "added": [],
+     "removed": [
+      "Nebius"
+     ],
+     "regions_added": [],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-10-24",
+     "added": [
+      "Crusoe",
+      "Nebius"
+     ],
+     "removed": [],
+     "regions_added": [],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-11-19",
+     "added": [],
+     "removed": [],
+     "regions_added": [
+      "AWS eu-west-2"
+     ],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-11-21",
+     "added": [],
+     "removed": [],
+     "regions_added": [
+      "AWS ap-northeast-1"
+     ],
+     "regions_removed": []
+    }
+   ],
    "providers": [
     {
      "provider": "RunPod Community Cloud",
@@ -261,6 +337,55 @@
    "hyperscaler_premium": 0.66,
    "usd_per_pflop_hour": 3.82,
    "usd_per_gb_hour": 0.04778,
+   "coverage_changes": [
+    {
+     "date": "2026-10-04",
+     "added": [
+      "CoreWeave",
+      "Hyperstack",
+      "Nebius"
+     ],
+     "removed": [],
+     "regions_added": [],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-10-05",
+     "added": [
+      "Oracle Cloud"
+     ],
+     "removed": [],
+     "regions_added": [],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-10-23",
+     "added": [],
+     "removed": [
+      "Nebius"
+     ],
+     "regions_added": [],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-10-24",
+     "added": [
+      "Nebius"
+     ],
+     "removed": [],
+     "regions_added": [],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-11-19",
+     "added": [],
+     "removed": [],
+     "regions_added": [
+      "AWS eu-north-1"
+     ],
+     "regions_removed": []
+    }
+   ],
    "providers": [
     {
      "provider": "RunPod Community Cloud",
@@ -447,6 +572,77 @@
    "hyperscaler_premium": 0.95,
    "usd_per_pflop_hour": 5.46,
    "usd_per_gb_hour": 0.0383,
+   "coverage_changes": [
+    {
+     "date": "2026-10-04",
+     "added": [
+      "CoreWeave",
+      "Crusoe",
+      "Hyperstack",
+      "Nebius"
+     ],
+     "removed": [],
+     "regions_added": [],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-10-05",
+     "added": [
+      "Google Cloud",
+      "Oracle Cloud"
+     ],
+     "removed": [],
+     "regions_added": [],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-10-16",
+     "added": [],
+     "removed": [
+      "Crusoe"
+     ],
+     "regions_added": [],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-10-23",
+     "added": [],
+     "removed": [
+      "Nebius"
+     ],
+     "regions_added": [],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-10-24",
+     "added": [
+      "Crusoe",
+      "Nebius"
+     ],
+     "removed": [],
+     "regions_added": [],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-10-29",
+     "added": [],
+     "removed": [],
+     "regions_added": [
+      "AWS ap-southeast-2"
+     ],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-11-19",
+     "added": [],
+     "removed": [],
+     "regions_added": [
+      "AWS eu-north-1",
+      "AWS eu-west-2"
+     ],
+     "regions_removed": []
+    }
+   ],
    "providers": [
     {
      "provider": "RunPod Community Cloud",
@@ -668,6 +864,69 @@
    "hyperscaler_premium": 1.4,
    "usd_per_pflop_hour": 4.67,
    "usd_per_gb_hour": 0.05775,
+   "coverage_changes": [
+    {
+     "date": "2026-10-04",
+     "added": [
+      "CoreWeave",
+      "Crusoe",
+      "Hyperstack",
+      "Nebius"
+     ],
+     "removed": [],
+     "regions_added": [],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-10-05",
+     "added": [
+      "Google Cloud",
+      "Oracle Cloud"
+     ],
+     "removed": [],
+     "regions_added": [],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-10-16",
+     "added": [],
+     "removed": [
+      "Crusoe"
+     ],
+     "regions_added": [],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-10-23",
+     "added": [],
+     "removed": [
+      "Nebius"
+     ],
+     "regions_added": [],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-10-24",
+     "added": [
+      "Crusoe",
+      "Nebius"
+     ],
+     "removed": [],
+     "regions_added": [],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-11-19",
+     "added": [],
+     "removed": [],
+     "regions_added": [
+      "AWS eu-central-1",
+      "AWS eu-north-1",
+      "AWS eu-west-2"
+     ],
+     "regions_removed": []
+    }
+   ],
    "providers": [
     {
      "provider": "Vast.ai",
@@ -902,6 +1161,7 @@
    "hyperscaler_premium": 1.84,
    "usd_per_pflop_hour": 3.95,
    "usd_per_gb_hour": 0.03511,
+   "coverage_changes": [],
    "providers": [
     {
      "provider": "RunPod Community Cloud",
@@ -1009,6 +1269,17 @@
    "hyperscaler_premium": null,
    "usd_per_pflop_hour": 3.6,
    "usd_per_gb_hour": 0.034,
+   "coverage_changes": [
+    {
+     "date": "2026-10-04",
+     "added": [
+      "Hyperstack"
+     ],
+     "removed": [],
+     "regions_added": [],
+     "regions_removed": []
+    }
+   ],
    "providers": [
     {
      "provider": "RunPod Community Cloud",
@@ -1103,6 +1374,26 @@
    "hyperscaler_premium": 1.31,
    "usd_per_pflop_hour": 3.62,
    "usd_per_gb_hour": 0.02464,
+   "coverage_changes": [
+    {
+     "date": "2026-10-04",
+     "added": [
+      "Crusoe"
+     ],
+     "removed": [],
+     "regions_added": [],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-10-05",
+     "added": [
+      "Oracle Cloud"
+     ],
+     "removed": [],
+     "regions_added": [],
+     "regions_removed": []
+    }
+   ],
    "providers": [
     {
      "provider": "RunPod Secure Cloud",
@@ -1230,6 +1521,38 @@
    "hyperscaler_premium": 0.97,
    "usd_per_pflop_hour": 8.65,
    "usd_per_gb_hour": 0.03375,
+   "coverage_changes": [
+    {
+     "date": "2026-10-04",
+     "added": [
+      "CoreWeave",
+      "Crusoe",
+      "Hyperstack"
+     ],
+     "removed": [],
+     "regions_added": [],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-10-05",
+     "added": [
+      "Google Cloud",
+      "Oracle Cloud"
+     ],
+     "removed": [],
+     "regions_added": [],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-11-19",
+     "added": [],
+     "removed": [],
+     "regions_added": [
+      "AWS eu-central-1"
+     ],
+     "regions_removed": []
+    }
+   ],
    "providers": [
     {
      "provider": "Vast.ai",
@@ -1451,6 +1774,18 @@
    "hyperscaler_premium": 1.39,
    "usd_per_pflop_hour": 5.42,
    "usd_per_gb_hour": 0.02112,
+   "coverage_changes": [
+    {
+     "date": "2026-10-04",
+     "added": [
+      "Crusoe",
+      "Hyperstack"
+     ],
+     "removed": [],
+     "regions_added": [],
+     "regions_removed": []
+    }
+   ],
    "providers": [
     {
      "provider": "Vast.ai",
@@ -1560,7 +1895,7 @@
      "value": 2.68,
      "n_providers": 6,
      "change_7d": 0.0,
-     "change_30d": 0.01
+     "change_30d": 0.0
     },
     "hyperscaler": {
      "value": 3.67,
@@ -1590,6 +1925,28 @@
    "hyperscaler_premium": 0.84,
    "usd_per_pflop_hour": 8.59,
    "usd_per_gb_hour": 0.067,
+   "coverage_changes": [
+    {
+     "date": "2026-10-05",
+     "added": [
+      "Google Cloud"
+     ],
+     "removed": [],
+     "regions_added": [],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-11-19",
+     "added": [],
+     "removed": [],
+     "regions_added": [
+      "AWS eu-central-1",
+      "AWS eu-north-1",
+      "AWS eu-west-2"
+     ],
+     "regions_removed": []
+    }
+   ],
    "providers": [
     {
      "provider": "Vast.ai",
@@ -1705,7 +2062,7 @@
      "value": 3.14,
      "n_providers": 2,
      "change_7d": 0.0,
-     "change_30d": 0.01
+     "change_30d": 0.0
     },
     "neocloud": {
      "value": 1.5,
@@ -1729,6 +2086,37 @@
    "hyperscaler_premium": 1.09,
    "usd_per_pflop_hour": 4.14,
    "usd_per_gb_hour": 0.03125,
+   "coverage_changes": [
+    {
+     "date": "2026-10-04",
+     "added": [
+      "CoreWeave",
+      "Crusoe"
+     ],
+     "removed": [],
+     "regions_added": [],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-10-05",
+     "added": [
+      "Oracle Cloud"
+     ],
+     "removed": [],
+     "regions_added": [],
+     "regions_removed": []
+    },
+    {
+     "date": "2026-11-19",
+     "added": [],
+     "removed": [],
+     "regions_added": [
+      "AWS eu-central-1",
+      "AWS eu-north-1"
+     ],
+     "regions_removed": []
+    }
+   ],
    "providers": [
     {
      "provider": "Vast.ai",
@@ -1846,7 +2234,7 @@
    }
   }
  ],
- "generated_at": "2026-11-29T15:34:58+00:00",
+ "generated_at": "2026-11-30T17:24:56+00:00",
  "sources": [
   {
    "id": "azure",

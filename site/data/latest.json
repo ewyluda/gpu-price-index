@@ -2,7 +2,7 @@
  "as_of": "2026-11-29",
  "first_date": "2026-09-29",
  "days_of_history": 62,
- "methodology_version": "1.8",
+ "methodology_version": "1.9",
  "observations": 624,
  "providers": [
   "AWS",
@@ -2234,7 +2234,7 @@
    }
   }
  ],
- "generated_at": "2026-11-30T17:29:10+00:00",
+ "generated_at": "2026-11-30T17:35:14+00:00",
  "sources": [
   {
    "id": "azure",
@@ -2301,6 +2301,12 @@
    "name": "Vast.ai",
    "homepage": "https://vast.ai/pricing",
    "terms": "Public offer-search API used by the Vast.ai console; no key required."
+  },
+  {
+   "id": "lium",
+   "name": "Lium",
+   "homepage": "https://lium.io/pricing",
+   "terms": "Public node feed (/api/public/v1/nodes, no key); robots.txt allows /api/public/ and the Terms of Service (effective 2026-10-23) have no crawling or data-use restriction. One request per day."
   }
  ]
 }

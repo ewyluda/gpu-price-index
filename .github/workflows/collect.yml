@@ -100,4 +100,5 @@ jobs:
       contents: read
       pages: write
       id-token: write
+      issues: write # pages.yml opens/closes the deploy-failure issue
     uses: ./.github/workflows/pages.yml

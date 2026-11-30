@@ -33,3 +33,36 @@ jobs:
           path: site
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # A failed deploy leaves the live dashboard showing stale data while the collection
+  # itself reports success, so open (or update) an issue, and close it once a later
+  # deploy succeeds. Covers both the daily call from collect.yml and site/ pushes.
+  report:
+    needs: deploy
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Open or update deploy-failure issue
+        if: needs.deploy.result == 'failure'
+        run: |
+          body="Dashboard deploy failed, so the live site still shows the previous data: $RUN_URL"
+          gh label create deploy-failure --color d03b3b --description "Dashboard deploy failed" --force
+          existing=$(gh issue list --label deploy-failure --state open --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "Dashboard deploy failed" --label deploy-failure --body "$body"
+          fi
+
+      - name: Close deploy-failure issue after recovery
+        if: needs.deploy.result == 'success'
+        run: |
+          for n in $(gh issue list --label deploy-failure --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "Recovered: $RUN_URL"
+          done

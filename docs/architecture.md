@@ -112,6 +112,6 @@ answer them from live data with the same cost logic as the dashboard.
 |---|---|---|
 | `ci.yml` | push to main, PRs | ruff, ruff format, mypy (strict), pytest on Python 3.11 and 3.13, JS/JSON sanity |
 | `collect.yml` | daily (scheduled 06:17 UTC, often starts hours late), manual | collect → validate → build → brief → commit → deploy. Opens/closes the `pipeline-failure` issue |
-| `pages.yml` | pushes touching `site/`, called by `collect.yml` | deploy `site/` to GitHub Pages |
+| `pages.yml` | pushes touching `site/`, called by `collect.yml` | deploy `site/` to GitHub Pages. Opens/closes the `deploy-failure` issue |
 
 Secrets: `ANTHROPIC_API_KEY` (optional; without it the brief uses the template).

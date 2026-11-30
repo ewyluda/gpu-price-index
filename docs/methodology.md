@@ -125,16 +125,20 @@ throughout for the same reason.
 ### Coverage changes
 
 Adding or losing a provider, or a provider listing a new region, changes the index
-**level** without any price moving. Two
-safeguards keep that from being read as a market move:
+**level** without any price moving. Two safeguards keep that from being read as a market
+move:
 
 1. **Matched changes.** 7- and 30-day changes compare the two dates using only the
    (provider, region) pairs listed on both, so a new provider or region can't create a
    fake jump and a departing one can't create a fake drop. SKUs aren't matched, so a
    provider that renames a SKU while repricing it still registers the move.
-2. **Coverage markers.** Every date on which providers join or leave is published in
-   `coverage_changes` and marked on the dashboard's history chart. For example, CoreWeave,
-   Nebius, Crusoe and Hyperstack joined with methodology 1.1.
+2. **Coverage markers.** Each GPU's history chart marks the dates on which a provider
+   started or stopped listing that GPU, or added or dropped a region for it: the same
+   (provider, region) pairs the matched changes leave out. They're published per GPU in
+   `gpus[].coverage_changes`. Marketplace listings come and go with available supply, so
+   they aren't marked. The top-level `coverage_changes` keeps the fleet-wide record of
+   providers joining or leaving the index; for example, CoreWeave, Nebius, Crusoe and
+   Hyperstack joined with methodology 1.1.
 
 Published prices are rounded half-up to the cent, and percentages to the whole percent,
 so the dashboard, CSV exports, brief and MCP server all show identical figures.

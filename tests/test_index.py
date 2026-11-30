@@ -195,3 +195,34 @@ def test_sku_rename_in_the_same_region_still_reports_the_move() -> None:
         make_obs(date="2026-09-08", provider="Lambda", sku="gpu_8x_hgx_a100", usd_per_gpu_hour=2.2),
     ]
     assert snapshot(rows)["gpus"][0]["series"]["index"]["change_7d"] == 0.1
+
+
+def test_coverage_markers_are_per_gpu_and_include_regions() -> None:
+    def obs(date: str, provider: str, region: str, gpu: str = "B300", **kw: str) -> Observation:
+        return make_obs(
+            date=date, provider=provider, gpu_model=gpu, region=region, sku=f"{gpu}-x", **kw
+        )
+
+    aws = {"segment": "hyperscaler"}
+    vast = {"segment": "marketplace"}
+    rows = [
+        obs("2026-09-01", "AWS", "us-east-1", **aws),
+        obs("2026-09-01", "Neo", "global", gpu="H100"),
+        # 09-02: AWS adds a B300 region, Neo starts listing B300, Vast's listing appears.
+        obs("2026-09-02", "AWS", "us-east-1", **aws),
+        obs("2026-09-02", "AWS", "eu-west-2", **aws),
+        obs("2026-09-02", "Neo", "global"),
+        obs("2026-09-02", "Neo", "global", gpu="H100"),
+        obs("2026-09-02", "Vast", "global", **vast),
+    ]
+    gpus = {g["key"]: g for g in snapshot(rows)["gpus"]}
+    assert gpus["B300"]["coverage_changes"] == [
+        {
+            "date": "2026-09-02",
+            "added": ["Neo"],
+            "removed": [],
+            "regions_added": ["AWS eu-west-2"],
+            "regions_removed": [],
+        }
+    ]  # marketplace listings come and go with supply, so Vast isn't marked
+    assert gpus["H100"]["coverage_changes"] == []  # nothing changed for H100

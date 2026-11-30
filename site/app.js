@@ -343,18 +343,23 @@ function renderHistory() {
     }
   }
 
-  // Coverage changes: providers joining or leaving shift the level, not the price.
-  // Labels are drawn over every marker line, and one that would collide with an earlier
-  // label steps down below it, so a cluster reads top to bottom in date order. A label
-  // that would run past the plot sits left of its line.
-  const events = Object.fromEntries((state.snap.coverage_changes ?? []).map((e) => [e.date, e]));
+  // Coverage changes: providers or regions joining or leaving this GPU shift the level,
+  // not the price. Labels are drawn over every marker line, and one that would collide
+  // with an earlier label steps down below it, so a cluster reads top to bottom in date
+  // order. A label that would run past the plot sits left of its line. On narrow screens
+  // only the lines are drawn; the tooltip explains each one.
+  const events = Object.fromEntries((g.coverage_changes ?? []).map((e) => [e.date, e]));
+  const count = (added, removed, noun) => {
+    const net = added.length - removed.length;
+    return added.length || removed.length ? `${net >= 0 ? "+" : ""}${net} ${noun}${Math.abs(net) === 1 ? "" : "s"}` : "";
+  };
   const marked = n < 2 ? [] : dates.flatMap((d, i) => (events[d] ? [[i, events[d]]] : []));
   for (const [i] of marked) el("line", { x1: x(i), x2: x(i), y1: top, y2: height - bottom, class: "marker" }, svg);
   const rowEnds = [];
-  for (const [i, e] of marked) {
-    const net = e.added.length - e.removed.length;
+  for (const [i, e] of isNarrow() ? [] : marked) {
     const label = el("text", { class: "label-2 marker-label" }, svg);
-    label.textContent = `${net >= 0 ? "+" : ""}${net} provider${Math.abs(net) === 1 ? "" : "s"}`;
+    label.textContent = [count(e.added, e.removed, "provider"), count(e.regions_added, e.regions_removed, "region")]
+      .filter(Boolean).join(" · ");
     const w = label.getComputedTextLength();
     const lx = x(i) + 5 + w > width - right ? x(i) - 5 - w : x(i) + 5;
     const row = rowEnds.findLastIndex((end) => lx <= end + 6) + 1;
@@ -365,7 +370,12 @@ function renderHistory() {
   const coverageNote = (d) => {
     const e = events[d];
     if (!e) return "";
-    const parts = [e.added.length ? `Joined: ${e.added.join(", ")}` : "", e.removed.length ? `Left: ${e.removed.join(", ")}` : ""];
+    const parts = [
+      e.added.length ? `Joined: ${e.added.join(", ")}` : "",
+      e.removed.length ? `Left: ${e.removed.join(", ")}` : "",
+      e.regions_added.length ? `New regions: ${e.regions_added.join(", ")}` : "",
+      e.regions_removed.length ? `Dropped regions: ${e.regions_removed.join(", ")}` : "",
+    ];
     return `<div class="tt-note">${esc(parts.filter(Boolean).join(". "))}. Level shift from coverage, not price.</div>`;
   };
 

@@ -189,6 +189,40 @@ def coverage_changes(by_date: dict[str, list[Observation]]) -> list[dict[str, An
     return events
 
 
+def gpu_coverage_changes(by_date: dict[str, list[Observation]], gpu: str) -> list[dict[str, Any]]:
+    """Dates on which one GPU's on-demand coverage changed: the markers on its chart.
+
+    A provider starting or stopping a listing for this GPU, or adding or dropping a
+    region, shifts the level of its chart without any price moving; these are the same
+    (provider, region) pairs that matched_change leaves out. Marketplace listings come
+    and go with available supply, so they aren't marked.
+    """
+
+    def listed(day: str) -> set[tuple[str, str]]:
+        return {
+            (o.provider, o.region)
+            for o in by_date[day]
+            if o.gpu_model == gpu and o.pricing == "on_demand" and o.segment != "marketplace"
+        }
+
+    events = []
+    for previous, day in pairwise(sorted(by_date)):
+        before, after = listed(previous), listed(day)
+        if before == after:
+            continue
+        had, has = {p for p, _ in before}, {p for p, _ in after}
+        events.append(
+            {
+                "date": day,
+                "added": sorted(has - had),
+                "removed": sorted(had - has),
+                "regions_added": sorted(f"{p} {r}" for p, r in after - before if p in had),
+                "regions_removed": sorted(f"{p} {r}" for p, r in before - after if p in has),
+            }
+        )
+    return events
+
+
 def _provider_table(rows: list[Observation], gpu: str) -> list[dict[str, Any]]:
     groups: dict[str, list[Observation]] = defaultdict(list)
     for o in rows:
@@ -260,6 +294,7 @@ def snapshot(rows: list[Observation]) -> dict[str, Any]:
         index_value = s["index"]["value"]
         entry["usd_per_pflop_hour"] = _usd(index_value / (spec.bf16_dense_tflops / 1000))
         entry["usd_per_gb_hour"] = _r(index_value / spec.memory_gb, 5)
+        entry["coverage_changes"] = gpu_coverage_changes(by_date, key)
         entry["providers"] = _provider_table(latest, key)
         entry["regional"] = _regional(latest, key)
         gpus.append(entry)

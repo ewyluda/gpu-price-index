@@ -299,7 +299,7 @@
         </div>
         <div class="card prose">
           <h3>How it's aggregated</h3>
-          <p>Two-stage median: first each provider's median across its SKUs and regions, then the median across providers. Azure's hundreds of regional rows get the same weight as Lambda's single price list. Marketplaces are summarized to the median of all rentable offers.</p>
+          <p>Two-stage median: first each provider's median across its SKUs and regions, then the median across providers. Azure's hundreds of regional rows get the same weight as Lambda's single price list. Marketplaces are summarized to the median of all rentable offers, and enter the index at the median of their last 3 days so a one-day swing in available offers doesn't move it.</p>
         </div>
         <div class="card prose">
           <h3>Ask an agent</h3>

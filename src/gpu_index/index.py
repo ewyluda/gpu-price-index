@@ -11,7 +11,13 @@ only providers in that segment.
 
 If a provider is missing entirely on a day (a source outage, not a delisting), its
 last observed prices are carried forward for up to CARRY_FORWARD_DAYS and flagged, so
-an outage doesn't masquerade as a market move. See docs/methodology.md.
+an outage doesn't masquerade as a market move.
+
+A marketplace has no list price, only whatever offers happen to be available, so its
+daily median can jump for a day when a few hosts are rented out. Each marketplace
+provider therefore enters the indices at the median of its last MARKETPLACE_WINDOW
+daily medians, carried forward for up to CARRY_FORWARD_DAYS when a model drops below
+the source's offer minimum. See docs/methodology.md.
 """
 
 from __future__ import annotations
@@ -29,9 +35,10 @@ from typing import Any
 from gpu_index.catalog import GPUS
 from gpu_index.models import SEGMENTS, Observation, Pricing
 
-METHODOLOGY_VERSION = "1.7"
+METHODOLOGY_VERSION = "1.8"
 SERIES = ("index", *SEGMENTS, "spot")
 CARRY_FORWARD_DAYS = 3
+MARKETPLACE_WINDOW = 3
 
 
 def _r(value: float | None, digits: int = 4) -> float | None:
@@ -78,6 +85,40 @@ def fill_outages(
     return dict(by_date), carried
 
 
+def smooth_marketplace(by_date: dict[str, list[Observation]]) -> dict[str, list[Observation]]:
+    """Replace each marketplace provider's on-demand prices with a smoothed index input.
+
+    For every (GPU, provider) in the marketplace segment, each day gets one observation
+    priced at the median of the provider's last MARKETPLACE_WINDOW daily medians for that
+    GPU. A GPU missing for up to CARRY_FORWARD_DAYS keeps its last smoothed price. One-day
+    swings in which offers happen to be listed then no longer move the index, while a
+    move that persists for two of three days does. Other segments pass through unchanged.
+    """
+    medians: dict[tuple[str, str], list[float]] = defaultdict(list)
+    last_seen: dict[tuple[str, str], tuple[str, Observation]] = {}
+    out: dict[str, list[Observation]] = {}
+    for day in sorted(by_date):
+        rows = by_date[day]
+        is_market = [o.segment == "marketplace" and o.pricing == "on_demand" for o in rows]
+        groups: dict[tuple[str, str], list[Observation]] = defaultdict(list)
+        for o, market in zip(rows, is_market, strict=True):
+            if market:
+                groups[(o.gpu_model, o.provider)].append(o)
+        for key, obs in groups.items():
+            medians[key].append(statistics.median(o.usd_per_gpu_hour for o in obs))
+            last_seen[key] = (day, obs[0])
+        smoothed = []
+        for key, (seen_on, template) in last_seen.items():
+            if (Date.fromisoformat(day) - Date.fromisoformat(seen_on)).days > CARRY_FORWARD_DAYS:
+                continue
+            price = statistics.median(medians[key][-MARKETPLACE_WINDOW:])
+            smoothed.append(
+                replace(template, date=day, gpu_count=1, usd_per_hour=price, usd_per_gpu_hour=price)
+            )
+        out[day] = [o for o, market in zip(rows, is_market, strict=True) if not market] + smoothed
+    return out
+
+
 def provider_medians(
     rows: Iterable[Observation], pricing: Pricing = "on_demand"
 ) -> dict[tuple[str, str], tuple[str, float]]:
@@ -114,7 +155,7 @@ def daily_values(rows: list[Observation]) -> dict[str, dict[str, tuple[float, in
 
 def history(rows: list[Observation]) -> dict[str, Any]:
     """Aligned daily series for every GPU: {"dates": [...], "series": {gpu: {name: [...]}}}."""
-    by_date, _ = fill_outages(rows)
+    by_date = smooth_marketplace(fill_outages(rows)[0])
     dates = sorted(by_date)
     per_day = {d: daily_values(by_date[d]) for d in dates}
     series: dict[str, dict[str, list[float | None]]] = {}
@@ -268,9 +309,10 @@ def snapshot(rows: list[Observation]) -> dict[str, Any]:
     hist = history(rows)
     dates: list[str] = hist["dates"]
     latest_date = dates[-1]
-    by_date, carried = fill_outages(rows)
-    latest = by_date[latest_date]
-    today = daily_values(latest)
+    observed, carried = fill_outages(rows)
+    latest = observed[latest_date]  # prices as listed, for the provider and region tables
+    by_date = smooth_marketplace(observed)  # index inputs
+    today = daily_values(by_date[latest_date])
 
     gpus = []
     for key, spec in GPUS.items():
@@ -294,7 +336,7 @@ def snapshot(rows: list[Observation]) -> dict[str, Any]:
         index_value = s["index"]["value"]
         entry["usd_per_pflop_hour"] = _usd(index_value / (spec.bf16_dense_tflops / 1000))
         entry["usd_per_gb_hour"] = _r(index_value / spec.memory_gb, 5)
-        entry["coverage_changes"] = gpu_coverage_changes(by_date, key)
+        entry["coverage_changes"] = gpu_coverage_changes(observed, key)
         entry["providers"] = _provider_table(latest, key)
         entry["regional"] = _regional(latest, key)
         gpus.append(entry)
@@ -307,7 +349,7 @@ def snapshot(rows: list[Observation]) -> dict[str, Any]:
         "observations": sum(1 for o in rows if o.date == latest_date),
         "providers": sorted({o.provider for o in latest}),
         "carried_forward": carried.get(latest_date, []),
-        "coverage_changes": coverage_changes(by_date),
+        "coverage_changes": coverage_changes(observed),
         "gpus": gpus,
     }
 

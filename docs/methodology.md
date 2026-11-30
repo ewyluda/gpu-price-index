@@ -1,6 +1,6 @@
 # Methodology
 
-*Methodology version 1.7 · history begins 2026-09-29*
+*Methodology version 1.8 · history begins 2026-09-29*
 
 The GPU Price Index answers one question: **what does an hour of a given GPU cost to rent
 today, and how does that depend on where you rent it?** This document describes what's
@@ -122,6 +122,23 @@ throughout for the same reason.
 | **$/PFLOP-hr** | Market index ÷ (BF16 dense TFLOPS ÷ 1000) |
 | **$/GB-hr** | Market index ÷ memory GB |
 
+### Marketplace inputs
+
+A marketplace has no list price, only the offers available when the source is read. Its
+daily median can jump for a day when a few hosts are rented out. Vast.ai lists each
+machine once per slice size, so 12 H200 "offers" can come from 7 machines, and one
+host's slices dropping out moves the median to the next host's price. Before 1.8, those
+one-day jumps reached the index whenever the marketplace price sat between the middle
+providers. The H200 index rose 6% to 17% for a single day four times between 2026-10-18
+and 11-24.
+
+So each marketplace provider enters the indices at the **median of its last 3 daily
+medians** for that GPU. A model that drops below the source's offer minimum keeps that
+price for **up to 3 days**. A one-day swing no longer moves the index, and a move that
+holds for two days of three does. The provider table, calculator and published
+observations still show the prices actually listed that day. Hyperscaler, neocloud and
+spot series are unaffected.
+
 ### Coverage changes
 
 Adding or losing a provider, or a provider listing a new region, changes the index
@@ -194,7 +211,8 @@ If a provider is missing *entirely* on a day, which means its source failed, its
 observed prices are **carried forward for up to 3 days** and flagged in the snapshot
 (`carried_forward`) and on the dashboard. Without this, an Azure outage would drop the
 A100 80GB index from $2.19 to $1.59 overnight, a fake −27% "move". A provider that's
-present but stops listing one GPU is treated as a real delisting and is not carried forward.
+present but stops listing one GPU is treated as a real delisting and is not carried forward,
+except marketplace listings (see *Marketplace inputs*).
 After 3 days without data, the provider drops out of the index.
 
 Errors fail the workflow, which opens (or comments on) a `pipeline-failure` issue. The next
@@ -234,3 +252,4 @@ that alter published values bump the version and are listed here.
 | 1.5 | 2026-10-25 | RunPod offerings flagged unavailable are skipped. RunPod Community Cloud MI300X (a $0.50 placeholder, not offered) was counted on every day from 2026-09-29; it and the 1.4 MIG rows were removed from history and the series restated. MI300X index on 2026-10-25: $3.45 → $4.73 |
 | 1.6 | 2026-11-18 | Crusoe's H100, H200 and B200 rows on 2026-10-16 to 10-22, and its $13.80 B300 row, were inference-endpoint prices that had overwritten the instance prices listed under the same name. The instance prices weren't captured, so those rows were removed (not back-filled) and the series restated: H100 30-day change on 2026-11-18, −13% → +5%; H200, −14% → 0%. AWS's three European regions (eu-central-1, eu-north-1, eu-west-2) are now collected; their pricing documents are named "EU (...)", and the old "Europe (...)" names had silently returned nothing since 2026-09-29. Crusoe's announced prices apply from their start date |
 | 1.7 | 2026-11-30 | 7- and 30-day changes are matched on (provider, region) instead of provider. Adding AWS's European regions on 2026-11-19 raised AWS's B300 median from $17.80 to $22.50 with no price change, which had been reported as a B300 hyperscaler move of +14% to +25% from 2026-11-19. Index levels are unchanged; on 2026-11-29 the B300 hyperscaler 30-day change goes from +25% to 0%, A100 40GB index from +1% to 0% and L40S hyperscaler from +1% to 0% |
+| 1.8 | 2026-11-30 | Marketplace providers enter the indices at the median of their last 3 daily medians, carried forward up to 3 days when a model drops below the offer minimum. History restated: one-day index round trips over 3% fall from 25 to 1 across all GPUs (H200 4 → 0, H100 NVL 11 → 0, H100 PCIe 7 → 1, B200 2 → 0). Hyperscaler, neocloud and spot series are unchanged; on 2026-11-29 every index level is unchanged except H100 NVL ($3.30 → $3.24), and the marketplace 7-day changes the brief reported as rising (A100 80GB SXM +7%, H200 +5%, H100 SXM +5%) become +1%, +3% and +1% |

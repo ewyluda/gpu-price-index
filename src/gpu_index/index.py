@@ -29,7 +29,7 @@ from typing import Any
 from gpu_index.catalog import GPUS
 from gpu_index.models import SEGMENTS, Observation, Pricing
 
-METHODOLOGY_VERSION = "1.6"
+METHODOLOGY_VERSION = "1.7"
 SERIES = ("index", *SEGMENTS, "spot")
 CARRY_FORWARD_DAYS = 3
 
@@ -140,11 +140,13 @@ def pct_change(dates: list[str], values: list[float | None], days: int) -> float
 def matched_change(
     by_date: dict[str, list[Observation]], gpu: str, series: str, days: int
 ) -> float | None:
-    """Like pct_change, but comparing only providers listed on both dates.
+    """Like pct_change, but comparing only provider regions listed on both dates.
 
-    When coverage changes (a provider is added, or drops out after an outage), the
-    index *level* shifts even though no price moved. Recomputing both dates over the
-    providers they share keeps 7- and 30-day changes measuring price movement only.
+    When coverage changes (a provider is added, drops out after an outage, or starts
+    listing a new region), the index *level* shifts even though no price moved.
+    Recomputing both dates over the (provider, region) pairs they share keeps 7- and
+    30-day changes measuring price movement only. SKUs are not matched, so a provider
+    that renames a SKU while repricing it still registers the move.
     """
     dates = sorted(by_date)
     if not dates:
@@ -153,14 +155,20 @@ def matched_change(
     target = (Date.fromisoformat(latest) - timedelta(days=days)).isoformat()
     pricing = "spot" if series == "spot" else "on_demand"
 
-    def providers(day: str) -> set[str]:
-        return {o.provider for o in by_date[day] if o.gpu_model == gpu and o.pricing == pricing}
+    def listed(day: str) -> set[tuple[str, str]]:
+        return {
+            (o.provider, o.region)
+            for o in by_date[day]
+            if o.gpu_model == gpu and o.pricing == pricing
+        }
 
     for earlier in reversed([d for d in dates if d <= target]):
-        common = providers(latest) & providers(earlier)
+        common = listed(latest) & listed(earlier)
         values = []
         for day in (earlier, latest):
-            rows = [o for o in by_date[day] if o.gpu_model == gpu and o.provider in common]
+            rows = [
+                o for o in by_date[day] if o.gpu_model == gpu and (o.provider, o.region) in common
+            ]
             values.append(daily_values(rows).get(gpu, {}).get(series, (None, 0))[0])
         if values[0] is not None and values[1] is not None:
             return _pct((values[1] - values[0]) / values[0])

@@ -1,6 +1,6 @@
 # Methodology
 
-*Methodology version 1.6 · history begins 2026-09-29*
+*Methodology version 1.7 · history begins 2026-09-29*
 
 The GPU Price Index answers one question: **what does an hour of a given GPU cost to rent
 today, and how does that depend on where you rent it?** This document describes what's
@@ -117,19 +117,21 @@ throughout for the same reason.
 | **Hyperscaler / Neocloud / Marketplace** | Median of provider medians within the segment |
 | **Spot** | Median of provider spot medians, all segments |
 | **Hyperscaler premium** | `hyperscaler / neocloud − 1` for the same GPU and day |
-| **7-day / 30-day change** | Latest value vs. the last value on or before *latest − N days*, **recomputed over the providers listed on both dates** (see below); blank until enough history exists |
+| **7-day / 30-day change** | Latest value vs. the last value on or before *latest − N days*, **recomputed over the provider regions listed on both dates** (see below); blank until enough history exists |
 | **Regional** | Median of region-specific list prices per geography (NA, EU, APAC, ME, LATAM, AF). Global list prices (neoclouds, marketplaces) are excluded |
 | **$/PFLOP-hr** | Market index ÷ (BF16 dense TFLOPS ÷ 1000) |
 | **$/GB-hr** | Market index ÷ memory GB |
 
 ### Coverage changes
 
-Adding or losing a provider changes the index **level** without any price moving. Two
+Adding or losing a provider, or a provider listing a new region, changes the index
+**level** without any price moving. Two
 safeguards keep that from being read as a market move:
 
-1. **Matched-provider changes.** 7- and 30-day changes compare the two dates using only
-   providers listed on both, so a new provider can't create a fake jump and a departing
-   one can't create a fake drop.
+1. **Matched changes.** 7- and 30-day changes compare the two dates using only the
+   (provider, region) pairs listed on both, so a new provider or region can't create a
+   fake jump and a departing one can't create a fake drop. SKUs aren't matched, so a
+   provider that renames a SKU while repricing it still registers the move.
 2. **Coverage markers.** Every date on which providers join or leave is published in
    `coverage_changes` and marked on the dashboard's history chart. For example, CoreWeave,
    Nebius, Crusoe and Hyperstack joined with methodology 1.1.
@@ -227,3 +229,4 @@ that alter published values bump the version and are listed here.
 | 1.4 | 2026-10-23 | MIG-slice listings are skipped. RunPod listed a B300 MIG 1g slice at $0.50 on 12 days between 2026-09-30 and 2026-10-20, counted as a whole B300; those historical rows were left in place until 1.5 removed them |
 | 1.5 | 2026-10-25 | RunPod offerings flagged unavailable are skipped. RunPod Community Cloud MI300X (a $0.50 placeholder, not offered) was counted on every day from 2026-09-29; it and the 1.4 MIG rows were removed from history and the series restated. MI300X index on 2026-10-25: $3.45 → $4.73 |
 | 1.6 | 2026-11-18 | Crusoe's H100, H200 and B200 rows on 2026-10-16 to 10-22, and its $13.80 B300 row, were inference-endpoint prices that had overwritten the instance prices listed under the same name. The instance prices weren't captured, so those rows were removed (not back-filled) and the series restated: H100 30-day change on 2026-11-18, −13% → +5%; H200, −14% → 0%. AWS's three European regions (eu-central-1, eu-north-1, eu-west-2) are now collected; their pricing documents are named "EU (...)", and the old "Europe (...)" names had silently returned nothing since 2026-09-29. Crusoe's announced prices apply from their start date |
+| 1.7 | 2026-11-30 | 7- and 30-day changes are matched on (provider, region) instead of provider. Adding AWS's European regions on 2026-11-19 raised AWS's B300 median from $17.80 to $22.50 with no price change, which had been reported as a B300 hyperscaler move of +14% to +25% from 2026-11-19. Index levels are unchanged; on 2026-11-29 the B300 hyperscaler 30-day change goes from +25% to 0%, A100 40GB index from +1% to 0% and L40S hyperscaler from +1% to 0% |

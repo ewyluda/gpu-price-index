@@ -168,3 +168,30 @@ def test_matched_change_still_reports_real_moves() -> None:
         make_obs(date="2026-09-08", provider="Neo B", usd_per_gpu_hour=5.0),
     ]
     assert snapshot(rows)["gpus"][0]["series"]["index"]["change_7d"] == 0.1
+
+
+def test_new_region_shifts_level_but_not_the_reported_change() -> None:
+    # A hyperscaler adds a pricier region; its existing regions keep their prices.
+    def hyper(date: str, region: str, price: float) -> Observation:
+        return make_obs(
+            date=date, provider="AWS", segment="hyperscaler", region=region, usd_per_gpu_hour=price
+        )
+
+    rows = [
+        hyper("2026-09-01", "us-east-1", 16.0),
+        hyper("2026-09-01", "us-west-2", 18.0),
+        hyper("2026-09-08", "us-east-1", 16.0),
+        hyper("2026-09-08", "us-west-2", 18.0),
+        hyper("2026-09-08", "eu-west-2", 27.0),
+    ]
+    hyperscaler = snapshot(rows)["gpus"][0]["series"]["hyperscaler"]
+    assert hyperscaler["value"] == 18.0  # level moved from 17 to 18 ...
+    assert hyperscaler["change_7d"] == 0.0  # ... but no matched region changed price
+
+
+def test_sku_rename_in_the_same_region_still_reports_the_move() -> None:
+    rows = [
+        make_obs(date="2026-09-01", provider="Lambda", sku="gpu_8x_a100", usd_per_gpu_hour=2.0),
+        make_obs(date="2026-09-08", provider="Lambda", sku="gpu_8x_hgx_a100", usd_per_gpu_hour=2.2),
+    ]
+    assert snapshot(rows)["gpus"][0]["series"]["index"]["change_7d"] == 0.1

@@ -1,6 +1,6 @@
 # Methodology
 
-*Methodology version 1.8 · history begins 2026-09-29*
+*Methodology version 1.9 · history begins 2026-09-29*
 
 The GPU Price Index answers one question: **what does an hour of a given GPU cost to rent
 today, and how does that depend on where you rent it?** This document describes what's
@@ -59,6 +59,7 @@ price more than any other factor.
 | Neocloud | **RunPod Secure Cloud** | Per-GPU secure-cloud price | Public GraphQL API, no key |
 | Marketplace | **RunPod Community Cloud** | Per-GPU community price | Same API |
 | Marketplace | **Vast.ai** | Every rentable on-demand offer for each tracked GPU | Public offer-search API |
+| Marketplace | **Lium** | Every available node for each tracked GPU; secure nodes on-demand, spot nodes spot | Public node feed, no key |
 
 Every source is a public price list published for buyers to read. No source requires
 authentication, and none is a third-party index or aggregator. Before a source is added,
@@ -95,6 +96,11 @@ fetched once per day with an identifying User-Agent.
   skipped that day: a median of 3 listings is one host's asking price, not a market
   (B200 on 2026-09-29 had 3 offers with a median about 20% above every later day). Vast reports "A100 SXM4" for both memory sizes, so
   offers are split on reported VRAM.
+- **Lium:** each available machine ("node") is listed once with its per-GPU price, so the
+  median is over machines, with `sample_size` = number of nodes. `secure` nodes are
+  on-demand; `spot` nodes can be reclaimed and go to the spot series. The same 5-listing
+  minimum applies per model and tier. Lium's `pricing.json` reference price is not used:
+  it's a platform-set figure, not an asking price (it lists models with no nodes).
 
 ## 3. Aggregation
 
@@ -224,7 +230,7 @@ real prices do sometimes move sharply.
 - **List prices aren't transaction prices.** Large buyers rarely pay on-demand list. The index
   measures the published price surface, which is the anchor for those negotiations, not the
   discount off it.
-- **Coverage is deliberately limited to clean sources.** Eleven sources and twelve
+- **Coverage is deliberately limited to clean sources.** Twelve sources and thirteen
   providers, each publishing prices publicly with terms that allow automated reads. Google
   Cloud is collected for one region (us-central1); its all-region Cloud Billing Catalog
   API needs an API key.
@@ -232,6 +238,10 @@ real prices do sometimes move sharply.
   median moves when hosts reprice or the offer mix changes. Vast.ai's H100 median rose 58%
   on 2026-10-04 across 22 listings. That was a real move, flagged by the drift warning, not
   filtered. `sample_size` is published for every marketplace observation.
+- **Some marketplace prices may be subsidized.** Lium's node operators are Bittensor
+  subnet 51 miners, who can earn network rewards on top of rental income, so some asking
+  prices may sit below what renting alone would sustain. Lium is included as a real,
+  rentable price, and its smoothed median is one vote among 10 to 13 providers per GPU.
 - **Peak FLOPS aren't throughput.** Price-performance uses vendor peaks. Delivered
   performance varies with workload, interconnect and software.
 - **History starts 2026-09-29.** Trend figures stay blank until enough history exists. No
@@ -253,3 +263,4 @@ that alter published values bump the version and are listed here.
 | 1.6 | 2026-11-18 | Crusoe's H100, H200 and B200 rows on 2026-10-16 to 10-22, and its $13.80 B300 row, were inference-endpoint prices that had overwritten the instance prices listed under the same name. The instance prices weren't captured, so those rows were removed (not back-filled) and the series restated: H100 30-day change on 2026-11-18, −13% → +5%; H200, −14% → 0%. AWS's three European regions (eu-central-1, eu-north-1, eu-west-2) are now collected; their pricing documents are named "EU (...)", and the old "Europe (...)" names had silently returned nothing since 2026-09-29. Crusoe's announced prices apply from their start date |
 | 1.7 | 2026-11-30 | 7- and 30-day changes are matched on (provider, region) instead of provider. Adding AWS's European regions on 2026-11-19 raised AWS's B300 median from $17.80 to $22.50 with no price change, which had been reported as a B300 hyperscaler move of +14% to +25% from 2026-11-19. Index levels are unchanged; on 2026-11-29 the B300 hyperscaler 30-day change goes from +25% to 0%, A100 40GB index from +1% to 0% and L40S hyperscaler from +1% to 0% |
 | 1.8 | 2026-11-30 | Marketplace providers enter the indices at the median of their last 3 daily medians, carried forward up to 3 days when a model drops below the offer minimum. History restated: one-day index round trips over 3% fall from 25 to 1 across all GPUs (H200 4 → 0, H100 NVL 11 → 0, H100 PCIe 7 → 1, B200 2 → 0). Hyperscaler, neocloud and spot series are unchanged; on 2026-11-29 every index level is unchanged except H100 NVL ($3.30 → $3.24), and the marketplace 7-day changes the brief reported as rising (A100 80GB SXM +7%, H200 +5%, H100 SXM +5%) become +1%, +3% and +1% |
+| 1.9 | 2026-11-30 | Added Lium (marketplace; on-demand and spot from its public node feed). On 2026-11-30 its nodes cleared the 5-listing minimum for B200 and H200 on-demand and B300 and H100 spot; applied to 2026-11-29 data, that would move the B200 index from $8.60 to $8.55 and H200 from $5.40 to $5.35. Lium joins on its first collection, and its arrival is excluded from 7- and 30-day changes |

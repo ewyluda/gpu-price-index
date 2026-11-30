@@ -35,7 +35,7 @@ from typing import Any
 from gpu_index.catalog import GPUS
 from gpu_index.models import SEGMENTS, Observation, Pricing
 
-METHODOLOGY_VERSION = "1.8"
+METHODOLOGY_VERSION = "1.9"
 SERIES = ("index", *SEGMENTS, "spot")
 CARRY_FORWARD_DAYS = 3
 MARKETPLACE_WINDOW = 3

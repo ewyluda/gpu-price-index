@@ -169,6 +169,42 @@ def test_vast_skips_models_with_too_few_listings() -> None:
     assert [(o.gpu_model, o.sample_size) for o in rows] == [("H200", MIN_OFFERS)]
 
 
+def _lium_node(gpu: str, price: float, tier: str = "secure", **kw: object) -> dict[str, object]:
+    node: dict[str, object] = {
+        "gpu_model": gpu,
+        "gpu_count": 8,
+        "available_now": True,
+        "price_per_gpu_hour": price,
+        "tier": tier,
+    }
+    return node | kw
+
+
+def test_lium_splits_secure_and_spot_nodes_into_one_median_each() -> None:
+    nodes = [_lium_node("H200", p) for p in (3.8, 4.0, 4.3, 4.5, 5.6)]
+    nodes += [_lium_node("H200", p, tier="spot") for p in (2.0, 2.2, 2.4, 2.6, 2.8)]
+    rows = ADAPTERS["lium"].parse({"nodes": nodes}, STAMP)
+    assert [(o.pricing, o.usd_per_gpu_hour, o.sample_size) for o in rows] == [
+        ("on_demand", 4.3, 5),
+        ("spot", 2.4, 5),
+    ]
+    assert {(o.provider, o.segment, o.gpu_count, o.region) for o in rows} == {
+        ("Lium", "marketplace", 1, "global")
+    }
+
+
+def test_lium_skips_unavailable_untracked_and_thin_models() -> None:
+    from gpu_index.sources.lium import MIN_NODES
+
+    nodes = [_lium_node("B200", 6.0)] * MIN_NODES
+    nodes += [_lium_node("B200", 1.0, available_now=False)] * 3  # would drag the median
+    nodes += [_lium_node("H100 80GB HBM3", 2.5)] * (MIN_NODES - 1)
+    nodes += [_lium_node("RTX 5090", 0.5)] * MIN_NODES
+    nodes += [_lium_node("B200", 9.0, tier="reserved")]  # unknown tier
+    rows = ADAPTERS["lium"].parse({"nodes": nodes}, STAMP)
+    assert [(o.gpu_model, o.usd_per_gpu_hour, o.sample_size) for o in rows] == [("B200", 6.0, 5)]
+
+
 def test_coreweave_normalizes_instances_and_dedupes_repeated_listings() -> None:
     rows = parse("coreweave")
     h100 = find(rows, gpu_model="H100", pricing="on_demand")

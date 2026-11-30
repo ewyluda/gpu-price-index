@@ -72,10 +72,19 @@ function showTip(html, x, y) {
   tip.style.top = `${Math.max(8, top)}px`;
 }
 const hideTip = () => { tip.hidden = true; };
+// A tap fires no pointermove, and touch fires pointerleave as soon as the finger lifts,
+// so a tap shows the tooltip on pointerdown and keeps it until the next tap elsewhere
+// (the capture-phase listener below hides it before a new target shows its own).
+function onPoint(node, show, hide) {
+  node.addEventListener("pointermove", show);
+  node.addEventListener("pointerdown", show);
+  node.addEventListener("pointerleave", (e) => { if (e.pointerType !== "touch") hide(); });
+}
+document.addEventListener("pointerdown", hideTip, true);
+window.addEventListener("scroll", hideTip, { passive: true });
 function bindTip(node, html) {
   node.setAttribute("tabindex", "0");
-  node.addEventListener("pointermove", (e) => showTip(html(), e.clientX, e.clientY));
-  node.addEventListener("pointerleave", hideTip);
+  onPoint(node, (e) => showTip(html(), e.clientX, e.clientY), hideTip);
   node.addEventListener("focus", () => { const r = node.getBoundingClientRect(); showTip(html(), r.left + r.width / 2, r.top + r.height / 2); });
   node.addEventListener("blur", hideTip);
 }
@@ -369,12 +378,11 @@ function renderHistory() {
   const tipFor = (i) => `<b>${fmtDate(dates[i])}</b>` +
     active.map((s) => ttRow(SEGMENT_LABEL[s], usd(data[s][i]), s === "index" ? "var(--s-index)" : segColor(s))).join("") +
     coverageNote(dates[i]);
-  overlay.addEventListener("pointermove", (e) => {
+  onPoint(overlay, (e) => {
     const i = nearest(e.clientX);
     cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
     showTip(tipFor(i), e.clientX, e.clientY);
-  });
-  overlay.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); hideTip(); });
+  }, () => { cross.setAttribute("visibility", "hidden"); hideTip(); });
 
   const recent = dates.map((d, i) => i).slice(-60).reverse();
   $("#history-table").innerHTML = table(
@@ -550,14 +558,13 @@ function lineChart(container, { xs, series, xTicks, xFmt, yFmt, yMax, markers = 
   }
   const cross = el("line", { y1: top, y2: height - bottom, class: "crosshair", visibility: "hidden" }, svg);
   const overlay = el("rect", { x: left, y: top, width: width - left - right, height: height - top - bottom, class: "hit" }, svg);
-  overlay.addEventListener("pointermove", (e) => {
+  onPoint(overlay, (e) => {
     const box = svg.getBoundingClientRect();
     const px = ((e.clientX - box.left) / box.width) * width;
     const i = Math.round(Math.min(Math.max((px - left) / (width - left - right), 0), 1) * (xs.length - 1));
     cross.setAttribute("x1", x(xs[i])); cross.setAttribute("x2", x(xs[i])); cross.setAttribute("visibility", "visible");
     showTip(tipFor(i), e.clientX, e.clientY);
-  });
-  overlay.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); hideTip(); });
+  }, () => { cross.setAttribute("visibility", "hidden"); hideTip(); });
 }
 
 function renderOwnCurve(r, count, rate, segment, util) {

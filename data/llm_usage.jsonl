@@ -56,3 +56,4 @@
 {"date": "2026-11-27", "generator": "claude", "input_tokens": 2316, "models": ["claude-opus-5-5"], "output_tokens": 435, "requests": 1, "usd": 0.018}
 {"date": "2026-11-28", "generator": "claude", "input_tokens": 2316, "models": ["claude-opus-5-5"], "output_tokens": 839, "requests": 1, "usd": 0.026}
 {"date": "2026-11-29", "generator": "claude", "input_tokens": 2316, "models": ["claude-opus-5-5"], "output_tokens": 997, "requests": 1, "usd": 0.0292}
+{"date": "2026-11-30", "generator": "claude", "input_tokens": 2316, "models": ["claude-opus-5-5"], "output_tokens": 581, "requests": 1, "usd": 0.0209}

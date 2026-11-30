@@ -74,14 +74,17 @@ function showTip(html, x, y) {
 const hideTip = () => { tip.hidden = true; };
 // A tap fires no pointermove, and touch fires pointerleave as soon as the finger lifts,
 // so a tap shows the tooltip on pointerdown and keeps it until the next tap elsewhere
-// (the capture-phase listener below hides it before a new target shows its own).
+// (the capture-phase listener below hides it before a new target shows its own). The
+// last target's own hide runs then, so a chart's crosshair goes with its tooltip.
+let hideActive = hideTip;
 function onPoint(node, show, hide) {
-  node.addEventListener("pointermove", show);
-  node.addEventListener("pointerdown", show);
+  const showHere = (e) => { hideActive = hide; show(e); };
+  node.addEventListener("pointermove", showHere);
+  node.addEventListener("pointerdown", showHere);
   node.addEventListener("pointerleave", (e) => { if (e.pointerType !== "touch") hide(); });
 }
-document.addEventListener("pointerdown", hideTip, true);
-window.addEventListener("scroll", hideTip, { passive: true });
+document.addEventListener("pointerdown", () => hideActive(), true);
+window.addEventListener("scroll", () => hideActive(), { passive: true });
 function bindTip(node, html) {
   node.setAttribute("tabindex", "0");
   onPoint(node, (e) => showTip(html(), e.clientX, e.clientY), hideTip);

@@ -1,6 +1,6 @@
 import pytest
 
-from gpu_index.index import daily_values, estimate_cost, pct_change, snapshot
+from gpu_index.index import daily_values, estimate_cost, history, pct_change, snapshot
 from gpu_index.models import Observation
 from tests.conftest import make_obs
 
@@ -226,3 +226,48 @@ def test_coverage_markers_are_per_gpu_and_include_regions() -> None:
         }
     ]  # marketplace listings come and go with supply, so Vast isn't marked
     assert gpus["H100"]["coverage_changes"] == []  # nothing changed for H100
+
+
+def _market(prices: dict[str, float | None]) -> list[Observation]:
+    """Two neoclouds at $5.40 and $6.30 plus one marketplace provider, by date.
+
+    The marketplace price decides the index whenever it falls between the neoclouds,
+    as Vast.ai's H200 median did.
+    """
+    rows = []
+    for date, price in prices.items():
+        rows += [
+            make_obs(date=date, provider="Neo A", usd_per_gpu_hour=5.40),
+            make_obs(date=date, provider="Neo B", usd_per_gpu_hour=6.30),
+        ]
+        # The marketplace keeps publishing other models, so a missing H100 price is a
+        # listing that dropped below the offer minimum, not a source outage.
+        rows.append(make_obs(date=date, provider="Mkt", segment="marketplace", gpu_model="L40S"))
+        if price is not None:
+            rows.append(
+                make_obs(date=date, provider="Mkt", segment="marketplace", usd_per_gpu_hour=price)
+            )
+    return rows
+
+
+def test_one_day_marketplace_spike_does_not_move_the_index() -> None:
+    rows = _market({"2026-09-01": 4.6, "2026-09-02": 4.6, "2026-09-03": 6.0, "2026-09-04": 4.6})
+    assert history(rows)["series"]["H100"]["index"] == [5.4, 5.4, 5.4, 5.4]
+
+
+def test_sustained_marketplace_move_reaches_the_index() -> None:
+    rows = _market({"2026-09-01": 4.6, "2026-09-02": 4.6, "2026-09-03": 6.0, "2026-09-04": 6.0})
+    assert history(rows)["series"]["H100"]["index"] == [5.4, 5.4, 5.4, 6.0]
+
+
+def test_marketplace_listing_missing_for_a_day_is_carried_forward() -> None:
+    rows = _market({"2026-09-01": 4.6, "2026-09-02": None, "2026-09-03": 4.6})
+    index = history(rows)["series"]["H100"]["index"]
+    assert index == [5.4, 5.4, 5.4]  # without the carry, day 2 is the 2-provider mean 5.85
+
+
+def test_provider_table_keeps_the_marketplace_price_actually_listed() -> None:
+    rows = _market({"2026-09-01": 4.6, "2026-09-02": 4.6, "2026-09-03": 6.0})
+    gpu = snapshot(rows)["gpus"][0]
+    assert {p["provider"]: p["median"] for p in gpu["providers"]}["Mkt"] == 6.0
+    assert gpu["series"]["marketplace"]["value"] == 4.6  # the segment uses the smoothed input

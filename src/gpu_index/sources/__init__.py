@@ -8,6 +8,7 @@ from gpu_index.sources import (
     gcp,
     hyperstack,
     lambda_cloud,
+    lium,
     nebius,
     oracle,
     runpod,
@@ -33,6 +34,7 @@ ADAPTERS: dict[str, SourceAdapter] = {
         runpod.ADAPTER,
         # marketplace
         vast.ADAPTER,
+        lium.ADAPTER,
     ]
 }
 

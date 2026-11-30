@@ -45,7 +45,7 @@ This project turns that price surface into something you can plan with:
 
 ```mermaid
 flowchart LR
-    S["11 public price sources<br/>AWS · Azure · Google Cloud · Oracle<br/>CoreWeave · Nebius · Crusoe · Lambda · Hyperstack<br/>RunPod · Vast.ai"] --> A["Adapters<br/>fetch → parse"]
+    S["12 public price sources<br/>AWS · Azure · Google Cloud · Oracle<br/>CoreWeave · Nebius · Crusoe · Lambda · Hyperstack<br/>RunPod · Vast.ai · Lium"] --> A["Adapters<br/>fetch → parse"]
     A --> V{"Validation<br/>gates"}
     A --> D[("Daily CSV<br/>in git")]
     D --> I["Index<br/>two-stage median"]
@@ -59,7 +59,7 @@ flowchart LR
 Once a day, a GitHub Actions job does the following. It's scheduled for 06:17 UTC, but
 GitHub often starts scheduled jobs hours late, so most runs land between 10:00 and 16:00 UTC.
 
-1. Pulls ~600 prices from eleven sources (twelve providers) in about 14 seconds, over plain HTTP.
+1. Pulls ~600 prices from twelve sources (thirteen providers) in about 14 seconds, over plain HTTP.
 2. Normalizes each price to USD per GPU-hour.
 3. Validates the data: schema, price bounds, per-source volume, and day-over-day drift.
 4. Commits the day's CSV to the repo and redeploys the dashboard.

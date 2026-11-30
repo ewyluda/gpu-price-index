@@ -1,0 +1,466 @@
+{
+ "generated_at": "2026-11-30T16:21:57.000268Z",
+ "count": 46,
+ "nodes": [
+  {
+   "id": "38ea7dd4-f572-416f-b896-6003cad99273",
+   "gpu_model": "B300 SXM6 AC",
+   "gpu_count": 1,
+   "available_gpu_count": 1,
+   "available_now": true,
+   "price_per_gpu_hour": 9.0,
+   "tier": "secure",
+   "country_code": "GB"
+  },
+  {
+   "id": "7e9e976f-18b2-4d5e-beaf-0784e563831e",
+   "gpu_model": "B300 SXM6 PC",
+   "gpu_count": 8,
+   "available_gpu_count": 8,
+   "available_now": true,
+   "price_per_gpu_hour": 4.0,
+   "tier": "spot",
+   "country_code": "FR"
+  },
+  {
+   "id": "6861cf08-6c65-4d50-8755-2e57a3776dac",
+   "gpu_model": "B300 SXM6 PC",
+   "gpu_count": 8,
+   "available_gpu_count": 8,
+   "available_now": true,
+   "price_per_gpu_hour": 11.8,
+   "tier": "secure",
+   "country_code": "FR"
+  },
+  {
+   "id": "ec4ab881-1f54-44e9-ae5a-b84d1913c6da",
+   "gpu_model": "H200",
+   "gpu_count": 8,
+   "available_gpu_count": 4,
+   "available_now": true,
+   "price_per_gpu_hour": 4.35,
+   "tier": "secure",
+   "country_code": "ZA"
+  },
+  {
+   "id": "1272828d-0c9e-412f-9da4-c04b141a5fe3",
+   "gpu_model": "B200",
+   "gpu_count": 1,
+   "available_gpu_count": 1,
+   "available_now": true,
+   "price_per_gpu_hour": 6.45,
+   "tier": "secure",
+   "country_code": "IL"
+  },
+  {
+   "id": "6f7ee231-ce90-41ea-a512-938ba4cf1b4f",
+   "gpu_model": "H100 80GB HBM3",
+   "gpu_count": 8,
+   "available_gpu_count": 8,
+   "available_now": true,
+   "price_per_gpu_hour": 3.3,
+   "tier": "secure",
+   "country_code": "FI"
+  },
+  {
+   "id": "6580c0f4-45f3-4a33-ada2-78bc3d695850",
+   "gpu_model": "B200",
+   "gpu_count": 1,
+   "available_gpu_count": 1,
+   "available_now": true,
+   "price_per_gpu_hour": 5.75,
+   "tier": "spot",
+   "country_code": "US"
+  },
+  {
+   "id": "6f592f89-3893-42b7-a94f-1dfc0e877d58",
+   "gpu_model": "H100 80GB HBM3",
+   "gpu_count": 1,
+   "available_gpu_count": 1,
+   "available_now": true,
+   "price_per_gpu_hour": 2.5,
+   "tier": "spot",
+   "country_code": "US"
+  },
+  {
+   "id": "76f31ba9-b582-4d33-936f-7496e7abd800",
+   "gpu_model": "B200",
+   "gpu_count": 1,
+   "available_gpu_count": 1,
+   "available_now": true,
+   "price_per_gpu_hour": 6.1,
+   "tier": "secure",
+   "country_code": "IL"
+  },
+  {
+   "id": "b50eb009-975d-401a-a634-2b130b7eaca5",
+   "gpu_model": "B200",
+   "gpu_count": 1,
+   "available_gpu_count": 1,
+   "available_now": true,
+   "price_per_gpu_hour": 6.1,
+   "tier": "secure",
+   "country_code": "US"
+  },
+  {
+   "id": "259a3319-8acc-4a3d-a136-42000e9ed9d6",
+   "gpu_model": "H100 80GB HBM3",
+   "gpu_count": 2,
+   "available_gpu_count": 2,
+   "available_now": true,
+   "price_per_gpu_hour": 2.5,
+   "tier": "spot",
+   "country_code": "US"
+  },
+  {
+   "id": "00750dfa-6e54-48f8-b32b-744885341504",
+   "gpu_model": "H100 80GB HBM3",
+   "gpu_count": 1,
+   "available_gpu_count": 1,
+   "available_now": true,
+   "price_per_gpu_hour": 2.5,
+   "tier": "spot",
+   "country_code": "US"
+  },
+  {
+   "id": "3bb98239-513b-4e07-a577-4e3ffa1004d7",
+   "gpu_model": "H200",
+   "gpu_count": 8,
+   "available_gpu_count": 6,
+   "available_now": true,
+   "price_per_gpu_hour": 5.36,
+   "tier": "secure",
+   "country_code": "US"
+  },
+  {
+   "id": "8e7611ed-77d9-40b3-b294-2d7421c36a79",
+   "gpu_model": "H200",
+   "gpu_count": 1,
+   "available_gpu_count": 1,
+   "available_now": true,
+   "price_per_gpu_hour": 3.8,
+   "tier": "secure",
+   "country_code": "IS"
+  },
+  {
+   "id": "63cadadb-b379-4c45-8a01-04a81b135933",
+   "gpu_model": "H200",
+   "gpu_count": 8,
+   "available_gpu_count": 8,
+   "available_now": true,
+   "price_per_gpu_hour": 5.52,
+   "tier": "secure",
+   "country_code": "US"
+  },
+  {
+   "id": "8ff6746b-6d1b-4a31-8729-6a44d1ebffe8",
+   "gpu_model": "B300 SXM6 AC",
+   "gpu_count": 8,
+   "available_gpu_count": 8,
+   "available_now": true,
+   "price_per_gpu_hour": 4.5,
+   "tier": "spot",
+   "country_code": "IN"
+  },
+  {
+   "id": "0497562f-74a5-41fd-ba47-6ada4663b1f0",
+   "gpu_model": "H100 80GB HBM3",
+   "gpu_count": 2,
+   "available_gpu_count": 2,
+   "available_now": true,
+   "price_per_gpu_hour": 2.0,
+   "tier": "spot",
+   "country_code": "US"
+  },
+  {
+   "id": "f3e88591-3ba4-4ce6-8b1c-e0ff8b00516c",
+   "gpu_model": "B200",
+   "gpu_count": 8,
+   "available_gpu_count": 8,
+   "available_now": true,
+   "price_per_gpu_hour": 9.29,
+   "tier": "secure",
+   "country_code": "US"
+  },
+  {
+   "id": "86be6301-2003-4eef-914e-71a50143f669",
+   "gpu_model": "B300 SXM6 PC",
+   "gpu_count": 8,
+   "available_gpu_count": 8,
+   "available_now": true,
+   "price_per_gpu_hour": 4.0,
+   "tier": "spot",
+   "country_code": "FR"
+  },
+  {
+   "id": "fe09f45f-0a8a-4600-9863-86d518512da3",
+   "gpu_model": "B200",
+   "gpu_count": 8,
+   "available_gpu_count": 8,
+   "available_now": true,
+   "price_per_gpu_hour": 8.83,
+   "tier": "secure",
+   "country_code": "AU"
+  },
+  {
+   "id": "b15817e0-37f0-4c55-ae13-4c8fce3b7473",
+   "gpu_model": "H200",
+   "gpu_count": 1,
+   "available_gpu_count": 1,
+   "available_now": true,
+   "price_per_gpu_hour": 3.8,
+   "tier": "secure",
+   "country_code": "IS"
+  },
+  {
+   "id": "017a5c79-c1d2-4970-a102-b86c30b4d4a9",
+   "gpu_model": "H200",
+   "gpu_count": 8,
+   "available_gpu_count": 8,
+   "available_now": true,
+   "price_per_gpu_hour": 4.2,
+   "tier": "secure",
+   "country_code": "KR"
+  },
+  {
+   "id": "f9914881-5409-4d78-ba6d-f8388ff5fa6a",
+   "gpu_model": "B300 SXM6 PC",
+   "gpu_count": 8,
+   "available_gpu_count": 8,
+   "available_now": true,
+   "price_per_gpu_hour": 4.0,
+   "tier": "spot",
+   "country_code": "FR"
+  },
+  {
+   "id": "7f03d936-40b9-49c7-9b85-933c7f1ad46e",
+   "gpu_model": "B200",
+   "gpu_count": 1,
+   "available_gpu_count": 1,
+   "available_now": true,
+   "price_per_gpu_hour": 6.1,
+   "tier": "secure",
+   "country_code": "US"
+  },
+  {
+   "id": "bef14705-8536-4ce3-9200-df6a8532ea95",
+   "gpu_model": "B300 SXM6 AC",
+   "gpu_count": 1,
+   "available_gpu_count": 1,
+   "available_now": true,
+   "price_per_gpu_hour": 9.0,
+   "tier": "secure",
+   "country_code": "GB"
+  },
+  {
+   "id": "40f05714-7647-4386-8b47-37524a4f815a",
+   "gpu_model": "H100 80GB HBM3",
+   "gpu_count": 1,
+   "available_gpu_count": 1,
+   "available_now": true,
+   "price_per_gpu_hour": 2.5,
+   "tier": "spot",
+   "country_code": "US"
+  },
+  {
+   "id": "f4cad5d6-a58b-4267-a089-83d38f0bee78",
+   "gpu_model": "B300 SXM6 PC",
+   "gpu_count": 8,
+   "available_gpu_count": 8,
+   "available_now": true,
+   "price_per_gpu_hour": 4.0,
+   "tier": "spot",
+   "country_code": "FR"
+  },
+  {
+   "id": "41aed3d5-b4de-4f0f-a18f-bbe4646f4b7f",
+   "gpu_model": "H200",
+   "gpu_count": 8,
+   "available_gpu_count": 2,
+   "available_now": true,
+   "price_per_gpu_hour": 4.2,
+   "tier": "secure",
+   "country_code": "ZA"
+  },
+  {
+   "id": "0c5000e9-71e6-4cc1-a84c-a0a126530b4b",
+   "gpu_model": "H100 80GB HBM3",
+   "gpu_count": 1,
+   "available_gpu_count": 1,
+   "available_now": true,
+   "price_per_gpu_hour": 2.85,
+   "tier": "spot",
+   "country_code": "FI"
+  },
+  {
+   "id": "674fa8cb-f574-42c1-b3e8-38e2c08fdefc",
+   "gpu_model": "B300 SXM6 AC",
+   "gpu_count": 1,
+   "available_gpu_count": 1,
+   "available_now": true,
+   "price_per_gpu_hour": 9.0,
+   "tier": "secure",
+   "country_code": "GB"
+  },
+  {
+   "id": "cd0b4a66-1584-4783-bb8c-d45a172f7f20",
+   "gpu_model": "H200",
+   "gpu_count": 8,
+   "available_gpu_count": 8,
+   "available_now": true,
+   "price_per_gpu_hour": 4.0,
+   "tier": "secure",
+   "country_code": "AU"
+  },
+  {
+   "id": "eabec04d-cab6-4d34-8a5e-b89326aafce7",
+   "gpu_model": "B200",
+   "gpu_count": 1,
+   "available_gpu_count": 1,
+   "available_now": true,
+   "price_per_gpu_hour": 6.1,
+   "tier": "secure",
+   "country_code": "IL"
+  },
+  {
+   "id": "164f0fbc-7915-4643-ba9a-7eeea52ee190",
+   "gpu_model": "H100 80GB HBM3",
+   "gpu_count": 2,
+   "available_gpu_count": 1,
+   "available_now": true,
+   "price_per_gpu_hour": 2.8,
+   "tier": "secure",
+   "country_code": "SE"
+  },
+  {
+   "id": "239499f7-30d1-415e-912f-decb61d5b09a",
+   "gpu_model": "H200",
+   "gpu_count": 8,
+   "available_gpu_count": 8,
+   "available_now": true,
+   "price_per_gpu_hour": 5.6,
+   "tier": "secure",
+   "country_code": "IS"
+  },
+  {
+   "id": "7ca5cde1-b1e7-4f54-b695-129aa6595f5a",
+   "gpu_model": "B200",
+   "gpu_count": 1,
+   "available_gpu_count": 1,
+   "available_now": true,
+   "price_per_gpu_hour": 6.1,
+   "tier": "secure",
+   "country_code": "US"
+  },
+  {
+   "id": "c774b866-bd30-4eb6-9d84-954838e3812b",
+   "gpu_model": "L40S",
+   "gpu_count": 8,
+   "available_gpu_count": 8,
+   "available_now": true,
+   "price_per_gpu_hour": 0.65,
+   "tier": "secure",
+   "country_code": "US"
+  },
+  {
+   "id": "bbdb9bf2-fac3-4932-89bc-c80118662902",
+   "gpu_model": "B200",
+   "gpu_count": 8,
+   "available_gpu_count": 8,
+   "available_now": true,
+   "price_per_gpu_hour": 4.5,
+   "tier": "spot",
+   "country_code": "AU"
+  },
+  {
+   "id": "db694687-08f2-40a3-888f-aa764f95e522",
+   "gpu_model": "B300 SXM6 PC",
+   "gpu_count": 8,
+   "available_gpu_count": 8,
+   "available_now": true,
+   "price_per_gpu_hour": 4.0,
+   "tier": "spot",
+   "country_code": "FR"
+  },
+  {
+   "id": "ce29a8d6-e144-48c1-b50a-29fd49826af0",
+   "gpu_model": "H100 80GB HBM3",
+   "gpu_count": 1,
+   "available_gpu_count": 1,
+   "available_now": true,
+   "price_per_gpu_hour": 2.88,
+   "tier": "secure",
+   "country_code": "FI"
+  },
+  {
+   "id": "2161b8c1-64d8-49fb-a035-509bfc228faf",
+   "gpu_model": "B200",
+   "gpu_count": 1,
+   "available_gpu_count": 1,
+   "available_now": true,
+   "price_per_gpu_hour": 6.45,
+   "tier": "secure",
+   "country_code": "IL"
+  },
+  {
+   "id": "c37827b7-c5f2-4482-91f8-7c83b73aa0f0",
+   "gpu_model": "RTX PRO 6000 Blackwell Workstation Edition",
+   "gpu_count": 1,
+   "available_gpu_count": 1,
+   "available_now": true,
+   "price_per_gpu_hour": 1.7,
+   "tier": "secure",
+   "country_code": "US"
+  },
+  {
+   "id": "c49f5fca-c336-432a-aa27-4781763a7a87",
+   "gpu_model": "RTX 4070 Ti SUPER",
+   "gpu_count": 3,
+   "available_gpu_count": 3,
+   "available_now": true,
+   "price_per_gpu_hour": 0.2,
+   "tier": "secure",
+   "country_code": "PL"
+  },
+  {
+   "id": "f8232c8c-0939-494b-a119-2eaa3a88b66d",
+   "gpu_model": "RTX 4060 Ti",
+   "gpu_count": 2,
+   "available_gpu_count": 2,
+   "available_now": true,
+   "price_per_gpu_hour": 0.125,
+   "tier": "secure",
+   "country_code": "US"
+  },
+  {
+   "id": "9d8f85f7-992e-45c3-8505-c64159418d68",
+   "gpu_model": "RTX 6000 Ada Generation",
+   "gpu_count": 1,
+   "available_gpu_count": 1,
+   "available_now": true,
+   "price_per_gpu_hour": 1.04,
+   "tier": "secure",
+   "country_code": "US"
+  },
+  {
+   "id": "148967dd-4e2a-4e03-9208-650c8f36e8e6",
+   "gpu_model": "RTX 4070 Ti",
+   "gpu_count": 1,
+   "available_gpu_count": 1,
+   "available_now": true,
+   "price_per_gpu_hour": 0.17,
+   "tier": "secure",
+   "country_code": "UG"
+  },
+  {
+   "id": "a1ac9a53-fa7c-4ee0-b8b4-3fb4537adef5",
+   "gpu_model": "RTX 4090",
+   "gpu_count": 4,
+   "available_gpu_count": 4,
+   "available_now": true,
+   "price_per_gpu_hour": 0.53,
+   "tier": "secure",
+   "country_code": "US"
+  }
+ ]
+}

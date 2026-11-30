@@ -8,7 +8,7 @@ flowchart LR
         HYP["Google Cloud pricing page<br/>Oracle price-list API"]
         NEO["Neocloud pricing pages<br/>CoreWeave · Nebius · Crusoe<br/>Lambda · Hyperstack"]
         RP[RunPod GraphQL]
-        VA[Vast.ai offer search]
+        VA["Vast.ai offer search<br/>Lium node feed"]
     end
 
     subgraph Pipeline["gpu-index run (GitHub Actions, daily, scheduled 06:17 UTC)"]
@@ -57,7 +57,7 @@ traceable to its publisher.
 
 **Plain HTTP, no browser.** The prototype drove headless Chrome for ~100 s per run, with
 anti-bot-detection code, and still stored no rates. Every current source is a JSON API or a
-server-rendered table. The full eleven-source collection takes about 14 seconds, runs on a stock
+server-rendered table. The full twelve-source collection takes about 14 seconds, runs on a stock
 GitHub runner, and identifies itself with an honest User-Agent.
 
 **`fetch` / `parse` split, fixture-tested.** Parsers are pure functions tested against

@@ -1,7 +1,8 @@
 """Hyperstack on-demand and spot GPU prices from its public pricing page.
 
-Price blocks are located by their headings ("On-Demand GPU Pricing", "Spot VM
-Pricing"). Hyperstack's model names need an explicit map: "NVIDIA H100" and
+Price rows are assigned to a pricing type by the heading above them ("On-Demand GPU
+Pricing", "Spot VM Pricing"); reservation rows use their own classes and are never
+selected. Hyperstack's model names need an explicit map: "NVIDIA H100" and
 "NVIDIA H100 NVLink" are PCIe cards (NVLink here means a bridge between PCIe cards),
 which a generic name matcher would mistake for SXM parts.
 """
@@ -20,6 +21,8 @@ from gpu_index.sources.base import SourceAdapter, Stamp, observation
 URL = "https://www.hyperstack.cloud/gpu-pricing"
 PROVIDER = "Hyperstack"
 BLOCKS: dict[str, Pricing] = {"On-Demand GPU Pricing": "on_demand", "Spot VM Pricing": "spot"}
+ROWS = ".hsc-prcb-acc_b_tr, .hsc-prcb-svm_b_tr"
+COLS = ".hsc-prcb-acc_b_col, .hsc-prcb-svm_b_col"
 
 MODELS = {
     "NVIDIA B300": "B300",
@@ -42,34 +45,31 @@ def fetch(client: httpx.Client) -> str:
 def parse(html: str, stamp: Stamp) -> list[Observation]:
     soup = BeautifulSoup(html, "html.parser")
     rows: list[Observation] = []
-    for block in soup.select(".page-price_card_main"):
-        heading = block.find_previous(["h2", "h3", "h4"])
+    for item in soup.select(ROWS):
+        heading = item.find_previous(["h2", "h3", "h4"])
         pricing = BLOCKS.get(heading.get_text(" ", strip=True)) if heading else None
         if pricing is None:
             continue
-        for item in block.select(".page-price_card_row_item"):
-            cols = [
-                c.get_text(" ", strip=True) for c in item.select(".page-price_card_row_item_col")
-            ]
-            gpu_model = MODELS.get(cols[0]) if cols else None
-            price = re.fullmatch(r"\$(\d+(?:\.\d+)?)", cols[-1]) if cols else None
-            if gpu_model is None or price is None:
-                continue
-            rows.append(
-                observation(
-                    stamp,
-                    source="hyperstack",
-                    provider=PROVIDER,
-                    segment="neocloud",
-                    pricing=pricing,
-                    gpu_model=gpu_model,
-                    sku=cols[0],
-                    region="global",
-                    geo="Global",
-                    gpu_count=1,
-                    usd_per_hour=float(price.group(1)),
-                )
+        cols = [c.get_text(" ", strip=True) for c in item.select(COLS)]
+        gpu_model = MODELS.get(cols[0]) if cols else None
+        price = re.fullmatch(r"\$(\d+(?:\.\d+)?)", cols[-1]) if cols else None
+        if gpu_model is None or price is None:
+            continue
+        rows.append(
+            observation(
+                stamp,
+                source="hyperstack",
+                provider=PROVIDER,
+                segment="neocloud",
+                pricing=pricing,
+                gpu_model=gpu_model,
+                sku=cols[0],
+                region="global",
+                geo="Global",
+                gpu_count=1,
+                usd_per_hour=float(price.group(1)),
             )
+        )
     return rows
 
 

@@ -294,7 +294,7 @@ def test_crusoe_switches_to_announced_prices_on_their_start_date() -> None:
 def test_hyperstack_maps_pcie_cards_explicitly_and_ignores_reservations() -> None:
     rows = parse("hyperstack")
     assert find(rows, sku="NVIDIA H100", pricing="on_demand").gpu_model == "H100-PCIe"
-    assert find(rows, sku="NVIDIA H100 SXM", pricing="on_demand").usd_per_gpu_hour == 3.20
+    assert find(rows, sku="NVIDIA H100 SXM", pricing="on_demand").usd_per_gpu_hour == 3.84
     assert {o.pricing for o in rows} == {"on_demand", "spot"}
     assert not any(o.usd_per_gpu_hour == 2.72 for o in rows)  # reservation price
 

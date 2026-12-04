@@ -1,25 +1,25 @@
 {
- "as_of": "2026-12-03",
+ "as_of": "2026-12-04",
  "generator": "claude",
  "model": "claude-opus-5-5",
  "usage": {
   "requests": 1,
   "input_tokens": 2316,
-  "output_tokens": 589,
-  "usd": 0.021,
+  "output_tokens": 526,
+  "usd": 0.0198,
   "models": [
    "claude-opus-5-5"
   ],
-  "month_to_date_usd": 0.0416
+  "month_to_date_usd": 0.0614
  },
- "headline": "A100 80GB SXM index jumps +18% and B200 rises +5%, while H100 SXM marketplace climbs +11%.",
+ "headline": "Headline GPU indexes mostly hold steady, but H100 SXM marketplace prices jumped +35% this week.",
  "bullets": [
-  "A100 80GB SXM's market index rose +18% to $3.19 over 7 days, even though its hyperscaler and neocloud segments were +0% and marketplace only +1%.",
-  "H100 SXM's index held at +0% ($4.62), but its marketplace segment rose +11% to $2.45, while H200's marketplace fell -5% to $4.00 under a flat index.",
-  "B200's index rose +5% to $8.50, with marketplace up +3% to $6.33 and RunPod Community Cloud cheapest at $5.98.",
-  "L40S offers the best price-performance of all 11 tracked GPUs at $3.59 per PFLOP-hour, ahead of MI300X at $3.62 and B200 at $3.78.",
-  "The widest hyperscaler premium across tracked GPUs is H100 NVL at +184%; among headline GPUs, H100 SXM leads at +137% ($10.68 vs $4.50 neocloud)."
+  "H100 SXM's market index is flat at $4.62 (+0%), masking a +35% weekly rise in its marketplace median to $2.98 while the hyperscaler median held at $10.68.",
+  "A100 80GB SXM's market index rose +18% to $3.19 even though its hyperscaler ($4.53), neocloud ($2.30) and marketplace ($1.28) segments were each +0%.",
+  "B200's market index edged up +2% to $8.50 while its marketplace median fell -8% to $6.33, with RunPod Community Cloud cheapest at $5.98.",
+  "L40S offers the best price-performance of all 11 tracked GPUs at $3.59 per PFLOP-hour, with Vast.ai cheapest at $0.73.",
+  "H100 NVL carries the widest hyperscaler premium among tracked GPUs at +184%, ahead of H100 SXM at +137% among the headline GPUs."
  ],
- "watch": "Watch whether H100 SXM's +11% marketplace rise spreads to its neocloud segment, which moved only +1%.",
+ "watch": "Whether H100 SXM's +35% marketplace jump holds and begins to pull its flat $4.62 market index higher.",
  "fact_checked": true
 }

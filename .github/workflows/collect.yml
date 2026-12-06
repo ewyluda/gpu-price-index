@@ -6,7 +6,13 @@ name: Collect prices
 
 on:
   schedule:
-    - cron: "17 6 * * *" # 06:17 UTC daily
+    # GitHub often starts scheduled jobs many hours late, and a run dates its data
+    # by the UTC day it actually runs, so one trigger can slip past midnight and
+    # leave a day empty (2026-12-01). Three triggers make that unlikely; once a
+    # day has a successful run, the later triggers skip (see `due`).
+    - cron: "17 0 * * *"
+    - cron: "17 8 * * *"
+    - cron: "17 16 * * *"
   workflow_dispatch:
 
 concurrency:
@@ -14,7 +20,31 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  due:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Skip if today already has a successful run
+        id: check
+        run: |
+          today=$(date -u +%F)
+          if [ "$GITHUB_EVENT_NAME" = schedule ] &&
+            jq -en --arg d "$today" '[inputs | select(.date == $d and .ok)] | length > 0' \
+              data/runs.jsonl > /dev/null; then
+            echo "$today already has a successful run; skipping."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   collect:
+    needs: due
+    if: needs.due.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -95,7 +125,7 @@ jobs:
   deploy:
     needs: collect
     # Deploy whatever was committed, even after a partial failure.
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.collect.result != 'skipped' }}
     permissions:
       contents: read
       pages: write

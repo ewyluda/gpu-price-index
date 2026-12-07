@@ -1,8 +1,8 @@
 {
  "latest": {
-  "collected_at": "2026-12-06T15:41:06+00:00",
-  "date": "2026-12-06",
-  "observations": 634,
+  "collected_at": "2026-12-07T19:36:27+00:00",
+  "date": "2026-12-07",
+  "observations": 633,
   "ok": true,
   "sources": [
    {
@@ -11,7 +11,7 @@
     "name": "Microsoft Azure",
     "ok": true,
     "rows": 445,
-    "seconds": 1.33
+    "seconds": 0.74
    },
    {
     "error": null,
@@ -19,7 +19,7 @@
     "name": "AWS",
     "ok": true,
     "rows": 75,
-    "seconds": 0.16
+    "seconds": 0.17
    },
    {
     "error": null,
@@ -27,7 +27,7 @@
     "name": "Google Cloud",
     "ok": true,
     "rows": 25,
-    "seconds": 1.4
+    "seconds": 0.73
    },
    {
     "error": null,
@@ -35,7 +35,7 @@
     "name": "Oracle Cloud",
     "ok": true,
     "rows": 7,
-    "seconds": 0.41
+    "seconds": 0.55
    },
    {
     "error": null,
@@ -43,7 +43,7 @@
     "name": "CoreWeave",
     "ok": true,
     "rows": 12,
-    "seconds": 0.33
+    "seconds": 0.56
    },
    {
     "error": null,
@@ -51,7 +51,7 @@
     "name": "Nebius",
     "ok": true,
     "rows": 4,
-    "seconds": 0.57
+    "seconds": 1.33
    },
    {
     "error": null,
@@ -67,7 +67,7 @@
     "name": "Lambda",
     "ok": true,
     "rows": 15,
-    "seconds": 0.16
+    "seconds": 0.13
    },
    {
     "error": null,
@@ -75,7 +75,7 @@
     "name": "Hyperstack",
     "ok": true,
     "rows": 11,
-    "seconds": 0.64
+    "seconds": 0.66
    },
    {
     "error": null,
@@ -83,7 +83,7 @@
     "name": "RunPod",
     "ok": true,
     "rows": 21,
-    "seconds": 0.17
+    "seconds": 0.18
    },
    {
     "error": null,
@@ -91,15 +91,15 @@
     "name": "Vast.ai",
     "ok": true,
     "rows": 8,
-    "seconds": 1.39
+    "seconds": 1.44
    },
    {
     "error": null,
     "id": "lium",
     "name": "Lium",
     "ok": true,
-    "rows": 3,
-    "seconds": 0.15
+    "rows": 2,
+    "seconds": 0.39
    }
   ],
   "validation": {
@@ -108,11 +108,6 @@
   }
  },
  "recent": [
-  {
-   "date": "2026-11-06",
-   "ok": true,
-   "observations": 602
-  },
   {
    "date": "2026-11-07",
    "ok": true,
@@ -257,6 +252,11 @@
    "date": "2026-12-06",
    "ok": true,
    "observations": 634
+  },
+  {
+   "date": "2026-12-07",
+   "ok": true,
+   "observations": 633
   }
  ]
 }

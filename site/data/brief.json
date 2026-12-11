@@ -1,25 +1,25 @@
 {
- "as_of": "2026-12-10",
+ "as_of": "2026-12-11",
  "generator": "claude",
  "model": "claude-opus-5-5",
  "usage": {
   "requests": 1,
-  "input_tokens": 2317,
-  "output_tokens": 537,
-  "usd": 0.02,
+  "input_tokens": 2313,
+  "output_tokens": 523,
+  "usd": 0.0197,
   "models": [
    "claude-opus-5-5"
   ],
-  "month_to_date_usd": 0.2007
+  "month_to_date_usd": 0.2204
  },
- "headline": "B200 index slips -3% on marketplace weakness while H100 SXM marketplace prices jump +24% beneath a flat index.",
+ "headline": "Headline GPU indexes hold steady over 7 days while marketplace prices soften for B200, H200 and L40S.",
  "bullets": [
-  "B200's market index fell -3% to $8.50 over 7 days, driven by a -7% marketplace drop to $7.06 while hyperscaler and neocloud medians held at +0%.",
-  "H100 SXM's index was +0% at $4.62, but its marketplace median rose +24% to $3.05, still below the $4.50 neocloud median and the $10.68 hyperscaler median.",
-  "MI300X offers the best price-performance of all tracked GPUs at $3.62 per PFLOP-hour, ahead of B200 at $3.78, with RunPod Secure Cloud cheapest at $2.39.",
-  "H100 NVL carries the widest hyperscaler premium among tracked GPUs at +184%, versus +137% for H100 SXM and +66% for B200.",
-  "H200 and L40S indexes were +0% at $5.40 and $1.50, though their marketplace medians eased -3% and -4% respectively."
+  "B200's market index slipped -1% to $8.50, driven by a -4% marketplace move to $7.05 while hyperscaler ($14.12) and neocloud ($8.50) medians held at +0%.",
+  "H200 and L40S indexes were flat at +0%, but their marketplace medians fell -3% to $3.90 and -4% to $0.73 respectively.",
+  "H100 SXM bucked the softening with a +2% marketplace rise to $3.05, while its index stayed at $4.62 and its hyperscaler premium stood at +137%.",
+  "MI300X offers the best price-performance of all tracked GPUs at $3.62 per PFLOP-hour, with RunPod Secure Cloud cheapest at $2.39.",
+  "H100 NVL carries the widest hyperscaler premium of all tracked GPUs at +184%, versus +66% for B200."
  ],
- "watch": "Whether the +24% H100 SXM marketplace jump persists or spreads to neocloud pricing, which has held at +0%.",
+ "watch": "Whether marketplace declines for B200 (-4%) and H200 (-3%) spread to neocloud medians, which have held at +0% so far.",
  "fact_checked": true
 }

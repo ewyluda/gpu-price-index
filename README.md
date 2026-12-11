@@ -56,8 +56,10 @@ flowchart LR
     V -- "failure" --> G["GitHub issue"]
 ```
 
-Once a day, a GitHub Actions job does the following. It's scheduled for 06:17 UTC, but
-GitHub often starts scheduled jobs hours late, so most runs land between 10:00 and 16:00 UTC.
+Once a day, a GitHub Actions job does the following. GitHub often starts scheduled jobs
+many hours late, so the job is triggered three times a day (00:17, 08:17 and 16:17 UTC) and
+runs once per UTC day: later triggers skip once the day has a successful collection, and
+retry if it failed.
 
 1. Pulls ~600 prices from twelve sources (thirteen providers) in about 14 seconds, over plain HTTP.
 2. Normalizes each price to USD per GPU-hour.

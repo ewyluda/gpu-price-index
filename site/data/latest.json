@@ -1,9 +1,9 @@
 {
- "as_of": "2026-12-13",
+ "as_of": "2026-12-15",
  "first_date": "2026-09-29",
- "days_of_history": 75,
+ "days_of_history": 76,
  "methodology_version": "1.9",
- "observations": 634,
+ "observations": 637,
  "providers": [
   "AWS",
   "CoreWeave",
@@ -336,7 +336,7 @@
     "index": {
      "value": 8.5,
      "n_providers": 10,
-     "change_7d": -0.03,
+     "change_7d": -0.01,
      "change_30d": 0.0
     },
     "hyperscaler": {
@@ -354,7 +354,7 @@
     "marketplace": {
      "value": 7.05,
      "n_providers": 2,
-     "change_7d": -0.1,
+     "change_7d": -0.04,
      "change_30d": -0.12
     },
     "spot": {
@@ -466,19 +466,6 @@
      "sample_size": 4
     },
     {
-     "provider": "Vast.ai",
-     "source": "vast",
-     "segment": "marketplace",
-     "median": 8.13,
-     "min": 8.13,
-     "max": 8.13,
-     "best_sku": "median-offer",
-     "best_region": "global",
-     "n_skus": 1,
-     "n_regions": 1,
-     "sample_size": 24
-    },
-    {
      "provider": "Crusoe",
      "source": "crusoe",
      "segment": "neocloud",
@@ -503,6 +490,19 @@
      "n_skus": 1,
      "n_regions": 1,
      "sample_size": 1
+    },
+    {
+     "provider": "Vast.ai",
+     "source": "vast",
+     "segment": "marketplace",
+     "median": 8.73,
+     "min": 8.73,
+     "max": 8.73,
+     "best_sku": "median-offer",
+     "best_region": "global",
+     "n_skus": 1,
+     "n_regions": 1,
+     "sample_size": 24
     },
     {
      "provider": "RunPod Secure Cloud",
@@ -611,8 +611,8 @@
     "marketplace": {
      "value": 3.9,
      "n_providers": 3,
-     "change_7d": -0.03,
-     "change_30d": 0.08
+     "change_7d": 0.0,
+     "change_30d": 0.04
     },
     "spot": {
      "value": 4.66,
@@ -693,6 +693,15 @@
       "AWS eu-west-2"
      ],
      "regions_removed": []
+    },
+    {
+     "date": "2026-12-15",
+     "added": [],
+     "removed": [],
+     "regions_added": [
+      "AWS sa-east-1"
+     ],
+     "regions_removed": []
     }
    ],
    "providers": [
@@ -726,14 +735,14 @@
      "provider": "Vast.ai",
      "source": "vast",
      "segment": "marketplace",
-     "median": 4.81,
-     "min": 4.81,
-     "max": 4.81,
+     "median": 4.96,
+     "min": 4.96,
+     "max": 4.96,
      "best_sku": "median-offer",
      "best_region": "global",
      "n_skus": 1,
      "n_regions": 1,
-     "sample_size": 18
+     "sample_size": 14
     },
     {
      "provider": "Hyperstack",
@@ -804,14 +813,14 @@
      "provider": "AWS",
      "source": "aws",
      "segment": "hyperscaler",
-     "median": 8.19,
+     "median": 8.47,
      "min": 7.91,
-     "max": 10.29,
+     "max": 13.29,
      "best_sku": "p5e.48xlarge",
      "best_region": "us-east-1",
      "n_skus": 2,
-     "n_regions": 8,
-     "sample_size": 12
+     "n_regions": 9,
+     "sample_size": 14
     },
     {
      "provider": "Oracle Cloud",
@@ -864,7 +873,7 @@
      "hyperscaler": 13.78
     },
     "LATAM": {
-     "hyperscaler": 16.43
+     "hyperscaler": 13.29
     },
     "ME": {
      "hyperscaler": 15.16
@@ -896,8 +905,8 @@
    "headline": true,
    "series": {
     "index": {
-     "value": 4.62,
-     "n_providers": 12,
+     "value": 4.5,
+     "n_providers": 13,
      "change_7d": 0.0,
      "change_30d": 0.0
     },
@@ -914,10 +923,10 @@
      "change_30d": 0.01
     },
     "marketplace": {
-     "value": 3.01,
-     "n_providers": 2,
+     "value": 3.33,
+     "n_providers": 3,
      "change_7d": 0.0,
-     "change_30d": 0.22
+     "change_30d": 0.12
     },
     "spot": {
      "value": 2.95,
@@ -927,8 +936,8 @@
     }
    },
    "hyperscaler_premium": 1.37,
-   "usd_per_pflop_hour": 4.67,
-   "usd_per_gb_hour": 0.05775,
+   "usd_per_pflop_hour": 4.55,
+   "usd_per_gb_hour": 0.05625,
    "coverage_changes": [
     {
      "date": "2026-10-04",
@@ -1017,7 +1026,20 @@
      "best_region": "global",
      "n_skus": 1,
      "n_regions": 1,
-     "sample_size": 20
+     "sample_size": 18
+    },
+    {
+     "provider": "Lium",
+     "source": "lium",
+     "segment": "marketplace",
+     "median": 3.75,
+     "min": 3.75,
+     "max": 3.75,
+     "best_sku": "median-node",
+     "best_region": "global",
+     "n_skus": 1,
+     "n_regions": 1,
+     "sample_size": 6
     },
     {
      "provider": "Hyperstack",
@@ -1193,10 +1215,10 @@
    "headline": false,
    "series": {
     "index": {
-     "value": 3.29,
+     "value": 3.26,
      "n_providers": 4,
-     "change_7d": 0.01,
-     "change_30d": 0.1
+     "change_7d": 0.0,
+     "change_30d": 0.09
     },
     "hyperscaler": {
      "value": 9.07,
@@ -1211,10 +1233,10 @@
      "change_30d": 0.0
     },
     "marketplace": {
-     "value": 2.99,
+     "value": 2.96,
      "n_providers": 2,
-     "change_7d": 0.01,
-     "change_30d": 0.11
+     "change_7d": 0.0,
+     "change_30d": 0.1
     },
     "spot": {
      "value": 1.69,
@@ -1224,8 +1246,8 @@
     }
    },
    "hyperscaler_premium": 1.84,
-   "usd_per_pflop_hour": 3.94,
-   "usd_per_gb_hour": 0.035,
+   "usd_per_pflop_hour": 3.9,
+   "usd_per_gb_hour": 0.03468,
    "coverage_changes": [
     {
      "date": "2026-12-02",
@@ -1252,6 +1274,19 @@
      "sample_size": 1
     },
     {
+     "provider": "Vast.ai",
+     "source": "vast",
+     "segment": "marketplace",
+     "median": 3.08,
+     "min": 3.08,
+     "max": 3.08,
+     "best_sku": "median-offer",
+     "best_region": "global",
+     "n_skus": 1,
+     "n_regions": 1,
+     "sample_size": 11
+    },
+    {
      "provider": "RunPod Secure Cloud",
      "source": "runpod",
      "segment": "neocloud",
@@ -1263,19 +1298,6 @@
      "n_skus": 1,
      "n_regions": 1,
      "sample_size": 1
-    },
-    {
-     "provider": "Vast.ai",
-     "source": "vast",
-     "segment": "marketplace",
-     "median": 3.39,
-     "min": 3.39,
-     "max": 3.39,
-     "best_sku": "median-offer",
-     "best_region": "global",
-     "n_skus": 1,
-     "n_regions": 1,
-     "sample_size": 12
     },
     {
      "provider": "Microsoft Azure",
@@ -1329,10 +1351,10 @@
      "change_30d": 0.0
     },
     "marketplace": {
-     "value": 2.3,
+     "value": 2.26,
      "n_providers": 2,
      "change_7d": 0.0,
-     "change_30d": 0.03
+     "change_30d": 0.01
     },
     "spot": {
      "value": 2.0,
@@ -1368,6 +1390,19 @@
      "n_skus": 1,
      "n_regions": 1,
      "sample_size": 1
+    },
+    {
+     "provider": "Vast.ai",
+     "source": "vast",
+     "segment": "marketplace",
+     "median": 2.54,
+     "min": 2.54,
+     "max": 2.54,
+     "best_sku": "median-offer",
+     "best_region": "global",
+     "n_skus": 1,
+     "n_regions": 1,
+     "sample_size": 8
     },
     {
      "provider": "Hyperstack",
@@ -1422,8 +1457,8 @@
    "headline": true,
    "series": {
     "index": {
-     "value": 4.73,
-     "n_providers": 4,
+     "value": 6.0,
+     "n_providers": 3,
      "change_7d": 0.0,
      "change_30d": 0.0
     },
@@ -1434,8 +1469,8 @@
      "change_30d": 0.0
     },
     "neocloud": {
-     "value": 2.92,
-     "n_providers": 2,
+     "value": 3.45,
+     "n_providers": 1,
      "change_7d": 0.0,
      "change_30d": 0.0
     },
@@ -1446,9 +1481,9 @@
      "change_30d": 0.0
     }
    },
-   "hyperscaler_premium": 1.31,
-   "usd_per_pflop_hour": 3.62,
-   "usd_per_gb_hour": 0.02464,
+   "hyperscaler_premium": 0.96,
+   "usd_per_pflop_hour": 4.59,
+   "usd_per_gb_hour": 0.03125,
    "coverage_changes": [
     {
      "date": "2026-10-04",
@@ -1467,22 +1502,18 @@
      "removed": [],
      "regions_added": [],
      "regions_removed": []
+    },
+    {
+     "date": "2026-12-15",
+     "added": [],
+     "removed": [
+      "RunPod Secure Cloud"
+     ],
+     "regions_added": [],
+     "regions_removed": []
     }
    ],
    "providers": [
-    {
-     "provider": "RunPod Secure Cloud",
-     "source": "runpod",
-     "segment": "neocloud",
-     "median": 2.39,
-     "min": 2.39,
-     "max": 2.39,
-     "best_sku": "AMD Instinct MI300X OAM",
-     "best_region": "global",
-     "n_skus": 1,
-     "n_regions": 1,
-     "sample_size": 1
-    },
     {
      "provider": "Crusoe",
      "source": "crusoe",
@@ -1583,8 +1614,8 @@
     "marketplace": {
      "value": 1.29,
      "n_providers": 2,
-     "change_7d": -0.0,
-     "change_30d": -0.03
+     "change_7d": -0.01,
+     "change_30d": 0.01
     },
     "spot": {
      "value": 1.38,
@@ -1633,9 +1664,9 @@
      "provider": "Vast.ai",
      "source": "vast",
      "segment": "marketplace",
-     "median": 1.18,
-     "min": 1.18,
-     "max": 1.18,
+     "median": 1.21,
+     "min": 1.21,
+     "max": 1.21,
      "best_sku": "median-offer",
      "best_region": "global",
      "n_skus": 1,
@@ -1834,10 +1865,10 @@
      "change_30d": 0.0
     },
     "marketplace": {
-     "value": 1.11,
+     "value": 1.12,
      "n_providers": 2,
-     "change_7d": 0.03,
-     "change_30d": 0.08
+     "change_7d": 0.04,
+     "change_30d": 0.09
     },
     "spot": {
      "value": 1.01,
@@ -1866,9 +1897,9 @@
      "provider": "Vast.ai",
      "source": "vast",
      "segment": "marketplace",
-     "median": 0.91,
-     "min": 0.91,
-     "max": 0.91,
+     "median": 1.04,
+     "min": 1.04,
+     "max": 1.04,
      "best_sku": "median-offer",
      "best_region": "global",
      "n_skus": 1,
@@ -2034,7 +2065,7 @@
      "best_region": "global",
      "n_skus": 1,
      "n_regions": 1,
-     "sample_size": 68
+     "sample_size": 71
     },
     {
      "provider": "RunPod Community Cloud",
@@ -2146,10 +2177,10 @@
      "change_30d": 0.0
     },
     "marketplace": {
-     "value": 0.73,
+     "value": 0.76,
      "n_providers": 2,
-     "change_7d": -0.04,
-     "change_30d": -0.08
+     "change_7d": -0.0,
+     "change_30d": -0.04
     },
     "spot": {
      "value": 1.13,
@@ -2309,7 +2340,7 @@
    }
   }
  ],
- "generated_at": "2026-12-13T21:39:32+00:00",
+ "generated_at": "2026-12-15T01:47:05+00:00",
  "sources": [
   {
    "id": "azure",

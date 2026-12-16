@@ -5,21 +5,21 @@
  "usage": {
   "requests": 1,
   "input_tokens": 2317,
-  "output_tokens": 876,
-  "usd": 0.0268,
+  "output_tokens": 1184,
+  "usd": 0.0329,
   "models": [
    "claude-opus-5-5"
   ],
-  "month_to_date_usd": 0.3125
+  "month_to_date_usd": 0.3454
  },
- "headline": "GPU rental indexes hold flat week over week; only H100 SXM marketplace prices edge down.",
+ "headline": "Headline GPU indexes held flat over 7 days, with only H100 SXM marketplace prices slipping -1%.",
  "bullets": [
-  "Headline market indexes were unchanged over 7 days at +0%, with B200 at $8.50, H200 at $5.40 and H100 SXM at $4.50 per GPU-hour.",
-  "The one segment move was H100 SXM marketplace pricing at -1% to $3.33, while its hyperscaler ($10.68) and neocloud ($4.50) medians held at +0%.",
-  "MI300X offers the best price-performance of all tracked GPUs at $3.62 per PFLOP-hour, ahead of B200 at $3.78, though only 4 providers list it.",
-  "H100 NVL carries the widest hyperscaler premium of all tracked GPUs at +184%; among headline GPUs, H100 SXM runs +137% versus +66% for B200.",
-  "RunPod Community Cloud is cheapest for B200 at $5.98 and H100 SXM at $2.69, while Vast.ai leads A100 80GB SXM at $1.33."
+  "Market indexes for the headline GPUs were unchanged at +0% over 7 days, including B200 at $8.50, H200 at $5.40 and H100 SXM at $4.50.",
+  "Beneath a flat H100 SXM index, its marketplace segment fell -1% to a $3.33 median while its hyperscaler and neocloud segments held at +0%.",
+  "MI300X offers the best price-performance of the 11 tracked GPUs at $3.62 per PFLOP-hour, with B200 next among headline GPUs at $3.78.",
+  "H100 NVL carries the widest hyperscaler premium at +184%, while among headline GPUs H100 SXM is widest at +137% ($10.68 hyperscaler vs $4.50 neocloud).",
+  "RunPod Community Cloud is cheapest for B200, H200 and H100 SXM at $5.98, $3.59 and $2.69, while Vast.ai is cheapest for A100 80GB SXM at $1.26 and L40S at $0.64."
  ],
- "watch": "Whether the -1% dip in H100 SXM marketplace pricing spreads to neocloud or hyperscaler segments in the coming week.",
+ "watch": "Whether the -1% softening in H100 SXM marketplace pricing spreads to its neocloud segment or to other GPUs' marketplace medians.",
  "fact_checked": true
 }

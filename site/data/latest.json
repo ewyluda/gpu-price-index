@@ -1,9 +1,9 @@
 {
- "as_of": "2026-12-17",
+ "as_of": "2026-12-18",
  "first_date": "2026-09-29",
- "days_of_history": 78,
+ "days_of_history": 79,
  "methodology_version": "1.9",
- "observations": 639,
+ "observations": 640,
  "providers": [
   "AWS",
   "CoreWeave",
@@ -73,8 +73,8 @@
    "headline": false,
    "series": {
     "index": {
-     "value": 9.9,
-     "n_providers": 9,
+     "value": 9.7,
+     "n_providers": 10,
      "change_7d": 0.0,
      "change_30d": 0.1
     },
@@ -91,21 +91,21 @@
      "change_30d": 0.08
     },
     "marketplace": {
-     "value": 6.94,
-     "n_providers": 1,
-     "change_7d": 0.0,
+     "value": 7.22,
+     "n_providers": 2,
+     "change_7d": -0.09,
      "change_30d": 0.0
     },
     "spot": {
-     "value": 5.83,
+     "value": 5.99,
      "n_providers": 2,
      "change_7d": 0.0,
      "change_30d": 0.21
     }
    },
    "hyperscaler_premium": 1.12,
-   "usd_per_pflop_hour": 4.4,
-   "usd_per_gb_hour": 0.03438,
+   "usd_per_pflop_hour": 4.31,
+   "usd_per_gb_hour": 0.03368,
    "coverage_changes": [
     {
      "date": "2026-10-04",
@@ -239,6 +239,19 @@
      "n_skus": 1,
      "n_regions": 1,
      "sample_size": 1
+    },
+    {
+     "provider": "Lium",
+     "source": "lium",
+     "segment": "marketplace",
+     "median": 9.5,
+     "min": 9.5,
+     "max": 9.5,
+     "best_sku": "median-node",
+     "best_region": "global",
+     "n_skus": 1,
+     "n_regions": 1,
+     "sample_size": 5
     },
     {
      "provider": "Nebius",
@@ -376,8 +389,8 @@
     "marketplace": {
      "value": 6.25,
      "n_providers": 3,
-     "change_7d": -0.0,
-     "change_30d": -0.12
+     "change_7d": -0.02,
+     "change_30d": -0.06
     },
     "spot": {
      "value": 5.23,
@@ -475,6 +488,19 @@
      "sample_size": 1
     },
     {
+     "provider": "Vast.ai",
+     "source": "vast",
+     "segment": "marketplace",
+     "median": 7.81,
+     "min": 7.81,
+     "max": 7.81,
+     "best_sku": "median-offer",
+     "best_region": "global",
+     "n_skus": 1,
+     "n_regions": 1,
+     "sample_size": 32
+    },
+    {
      "provider": "Lambda",
      "source": "lambda",
      "segment": "neocloud",
@@ -486,19 +512,6 @@
      "n_skus": 4,
      "n_regions": 1,
      "sample_size": 4
-    },
-    {
-     "provider": "Vast.ai",
-     "source": "vast",
-     "segment": "marketplace",
-     "median": 8.13,
-     "min": 8.13,
-     "max": 8.13,
-     "best_sku": "median-offer",
-     "best_region": "global",
-     "n_skus": 1,
-     "n_regions": 1,
-     "sample_size": 25
     },
     {
      "provider": "Crusoe",
@@ -634,7 +647,7 @@
      "value": 4.1,
      "n_providers": 3,
      "change_7d": 0.05,
-     "change_30d": 0.01
+     "change_30d": -0.0
     },
     "spot": {
      "value": 4.66,
@@ -741,30 +754,30 @@
      "sample_size": 1
     },
     {
+     "provider": "Lium",
+     "source": "lium",
+     "segment": "marketplace",
+     "median": 4.1,
+     "min": 4.1,
+     "max": 4.1,
+     "best_sku": "median-node",
+     "best_region": "global",
+     "n_skus": 1,
+     "n_regions": 1,
+     "sample_size": 9
+    },
+    {
      "provider": "Vast.ai",
      "source": "vast",
      "segment": "marketplace",
-     "median": 4.67,
-     "min": 4.67,
-     "max": 4.67,
+     "median": 4.21,
+     "min": 4.21,
+     "max": 4.21,
      "best_sku": "median-offer",
      "best_region": "global",
      "n_skus": 1,
      "n_regions": 1,
      "sample_size": 13
-    },
-    {
-     "provider": "Lium",
-     "source": "lium",
-     "segment": "marketplace",
-     "median": 4.7,
-     "min": 4.7,
-     "max": 4.7,
-     "best_sku": "median-node",
-     "best_region": "global",
-     "n_skus": 1,
-     "n_regions": 1,
-     "sample_size": 7
     },
     {
      "provider": "Hyperstack",
@@ -948,7 +961,7 @@
      "value": 3.33,
      "n_providers": 3,
      "change_7d": -0.01,
-     "change_30d": 0.2
+     "change_30d": 0.34
     },
     "spot": {
      "value": 2.95,
@@ -1041,14 +1054,14 @@
      "provider": "Vast.ai",
      "source": "vast",
      "segment": "marketplace",
-     "median": 3.21,
-     "min": 3.21,
-     "max": 3.21,
+     "median": 3.34,
+     "min": 3.34,
+     "max": 3.34,
      "best_sku": "median-offer",
      "best_region": "global",
      "n_skus": 1,
      "n_regions": 1,
-     "sample_size": 14
+     "sample_size": 17
     },
     {
      "provider": "Hyperstack",
@@ -1226,7 +1239,7 @@
     "index": {
      "value": 3.16,
      "n_providers": 4,
-     "change_7d": 0.01,
+     "change_7d": -0.01,
      "change_30d": 0.06
     },
     "hyperscaler": {
@@ -1244,7 +1257,7 @@
     "marketplace": {
      "value": 2.86,
      "n_providers": 2,
-     "change_7d": 0.01,
+     "change_7d": -0.01,
      "change_30d": 0.06
     },
     "spot": {
@@ -1294,6 +1307,19 @@
      "n_skus": 1,
      "n_regions": 1,
      "sample_size": 1
+    },
+    {
+     "provider": "Vast.ai",
+     "source": "vast",
+     "segment": "marketplace",
+     "median": 3.47,
+     "min": 3.47,
+     "max": 3.47,
+     "best_sku": "median-offer",
+     "best_region": "global",
+     "n_skus": 1,
+     "n_regions": 1,
+     "sample_size": 5
     },
     {
      "provider": "Microsoft Azure",
@@ -1386,19 +1412,6 @@
      "n_skus": 1,
      "n_regions": 1,
      "sample_size": 1
-    },
-    {
-     "provider": "Vast.ai",
-     "source": "vast",
-     "segment": "marketplace",
-     "median": 2.6,
-     "min": 2.6,
-     "max": 2.6,
-     "best_sku": "median-offer",
-     "best_region": "global",
-     "n_skus": 1,
-     "n_regions": 1,
-     "sample_size": 7
     },
     {
      "provider": "Hyperstack",
@@ -1682,14 +1695,14 @@
      "provider": "Vast.ai",
      "source": "vast",
      "segment": "marketplace",
-     "median": 1.21,
-     "min": 1.21,
-     "max": 1.21,
+     "median": 1.13,
+     "min": 1.13,
+     "max": 1.13,
      "best_sku": "median-offer",
      "best_region": "global",
      "n_skus": 1,
      "n_regions": 1,
-     "sample_size": 25
+     "sample_size": 27
     },
     {
      "provider": "RunPod Community Cloud",
@@ -1885,7 +1898,7 @@
     "marketplace": {
      "value": 1.13,
      "n_providers": 2,
-     "change_7d": 0.09,
+     "change_7d": 0.02,
      "change_30d": 0.1
     },
     "spot": {
@@ -1915,14 +1928,14 @@
      "provider": "Vast.ai",
      "source": "vast",
      "segment": "marketplace",
-     "median": 1.07,
-     "min": 1.07,
-     "max": 1.07,
+     "median": 1.05,
+     "min": 1.05,
+     "max": 1.05,
      "best_sku": "median-offer",
      "best_region": "global",
      "n_skus": 1,
      "n_regions": 1,
-     "sample_size": 17
+     "sample_size": 31
     },
     {
      "provider": "RunPod Community Cloud",
@@ -2037,7 +2050,7 @@
      "value": 0.83,
      "n_providers": 2,
      "change_7d": -0.0,
-     "change_30d": 0.07
+     "change_30d": -0.0
     },
     "spot": {
      "value": 1.54,
@@ -2076,14 +2089,14 @@
      "provider": "Vast.ai",
      "source": "vast",
      "segment": "marketplace",
-     "median": 0.67,
-     "min": 0.67,
-     "max": 0.67,
+     "median": 0.66,
+     "min": 0.66,
+     "max": 0.66,
      "best_sku": "median-offer",
      "best_region": "global",
      "n_skus": 1,
      "n_regions": 1,
-     "sample_size": 75
+     "sample_size": 61
     },
     {
      "provider": "RunPod Community Cloud",
@@ -2195,10 +2208,10 @@
      "change_30d": 0.0
     },
     "marketplace": {
-     "value": 0.75,
+     "value": 0.73,
      "n_providers": 2,
-     "change_7d": 0.03,
-     "change_30d": -0.06
+     "change_7d": -0.0,
+     "change_30d": -0.08
     },
     "spot": {
      "value": 1.13,
@@ -2246,14 +2259,14 @@
      "provider": "Vast.ai",
      "source": "vast",
      "segment": "marketplace",
-     "median": 0.71,
-     "min": 0.71,
-     "max": 0.71,
+     "median": 0.67,
+     "min": 0.67,
+     "max": 0.67,
      "best_sku": "median-offer",
      "best_region": "global",
      "n_skus": 1,
      "n_regions": 1,
-     "sample_size": 39
+     "sample_size": 24
     },
     {
      "provider": "RunPod Community Cloud",
@@ -2358,7 +2371,7 @@
    }
   }
  ],
- "generated_at": "2026-12-17T13:08:11+00:00",
+ "generated_at": "2026-12-18T12:48:09+00:00",
  "sources": [
   {
    "id": "azure",

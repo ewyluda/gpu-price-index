@@ -1,25 +1,25 @@
 {
- "as_of": "2026-12-20",
+ "as_of": "2026-12-21",
  "generator": "claude",
  "model": "claude-opus-5-5",
  "usage": {
   "requests": 1,
   "input_tokens": 2317,
-  "output_tokens": 557,
-  "usd": 0.0204,
+  "output_tokens": 873,
+  "usd": 0.0267,
   "models": [
    "claude-opus-5-5"
   ],
-  "month_to_date_usd": 0.4319
+  "month_to_date_usd": 0.4586
  },
- "headline": "Headline GPU market indexes held at +0% over 7 days, while marketplace prices moved underneath.",
+ "headline": "Headline GPU indexes held flat over 7 days, but marketplace prices moved, led by H200 at +5%.",
  "bullets": [
-  "H200's market index was unchanged at $5.40 (+0%), but its marketplace median rose +5% to $4.10, the only upward segment move among headline GPUs.",
-  "Marketplace medians slipped -2% for B200 to $6.25, A100 80GB SXM to $1.26, and L40S to $0.72, while their hyperscaler and neocloud segments held at +0%.",
-  "MI300X offers the best price-performance of all tracked GPUs at $3.62 per PFLOP-hour, ahead of B200 at $3.78.",
-  "H100 NVL carries the widest hyperscaler premium of all tracked GPUs at +184%; among headline GPUs, H100 SXM is highest at +137%, with a $10.68 hyperscaler median against a $4.50 neocloud median.",
-  "RunPod Community Cloud is the cheapest provider for B200 at $5.98, H200 at $3.59 and H100 SXM at $2.69, while Vast.ai is cheapest for A100 80GB SXM at $1.07."
+  "H200 marketplace median rose +5% to $4.10, while its $5.40 index and its hyperscaler and neocloud segments were unchanged at +0%.",
+  "B200 marketplace median fell -3% to $6.25, and A100 80GB SXM and L40S marketplace medians fell -2% each, while their indexes held at +0%.",
+  "MI300X offers the best price-performance of the 11 tracked GPUs at $3.62 per PFLOP-hour, ahead of B200 at $3.78.",
+  "H100 NVL carries the widest hyperscaler premium among tracked GPUs at +184%, compared with +137% for H100 SXM and +66% for B200.",
+  "RunPod Community Cloud is the cheapest provider for B200 at $5.98, H200 at $3.59 and H100 SXM at $2.69."
  ],
- "watch": "Watch whether H200's +5% marketplace rise spreads to its neocloud median of $5.40, which would move the market index.",
+ "watch": "Whether the +5% rise in H200 marketplace pricing spreads to neocloud rates, which have held at a $5.40 median.",
  "fact_checked": true
 }

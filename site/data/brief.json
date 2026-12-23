@@ -1,25 +1,25 @@
 {
- "as_of": "2026-12-22",
+ "as_of": "2026-12-23",
  "generator": "claude",
  "model": "claude-opus-5-5",
  "usage": {
   "requests": 1,
-  "input_tokens": 2313,
-  "output_tokens": 354,
-  "usd": 0.0163,
+  "input_tokens": 2317,
+  "output_tokens": 434,
+  "usd": 0.0179,
   "models": [
    "claude-opus-5-5"
   ],
-  "month_to_date_usd": 0.4749
+  "month_to_date_usd": 0.4928
  },
- "headline": "GPU market indexes held flat over 7 days, but marketplace prices moved for several GPUs.",
+ "headline": "Headline GPU indexes held flat over 7 days, but marketplace prices moved, led by B200's +20% jump.",
  "bullets": [
-  "Market indexes for the headline GPUs were +0% over 7 days, with hyperscaler and neocloud segments also +0%.",
-  "Marketplace medians fell for L40S (-7%), B200 (-4%) and A100 80GB SXM (-4%), and rose for H200 (+5%) and H100 SXM (+1%).",
-  "Across all 11 tracked GPUs, MI300X offers the best price-performance at $3.62 per PFLOP-hour, ahead of B200 at $3.78.",
-  "H100 NVL carries the widest hyperscaler premium among tracked GPUs at +184%, compared with +137% for H100 SXM and +66% for B200.",
-  "B200's market index sits at $8.50, while RunPod Community Cloud lists it at a $5.98 median."
+  "B200's market index held at $8.50 with a +0% 7-day change, while its marketplace median rose +20% to $7.50, and RunPod Community Cloud was the cheapest provider at $5.98.",
+  "Marketplace segments diverged elsewhere: H200 rose +5% to $4.10, H100 SXM rose +1% to $3.05, A100 80GB SXM fell -3% to $1.26, and L40S fell -7% to $0.71.",
+  "MI300X offers the best price-performance of all 11 tracked GPUs at $3.62 per PFLOP-hour, ahead of B200 at $3.78.",
+  "H100 NVL carries the widest hyperscaler premium across tracked GPUs at +184%, while among headline GPUs H100 SXM stands at +137% with a $10.68 hyperscaler median versus $4.50 at neoclouds.",
+  "Hyperscaler and neocloud medians were unchanged at +0% over the past 7 days for every headline GPU shown."
  ],
- "watch": "Watch whether the -7% marketplace drop for L40S spreads to the neocloud segment, which is currently at $1.50 and +0%.",
+ "watch": "Watch whether B200's +20% marketplace climb toward its $8.50 neocloud median spreads into the neocloud and hyperscaler segments.",
  "fact_checked": true
 }

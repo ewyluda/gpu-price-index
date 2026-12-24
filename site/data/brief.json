@@ -1,25 +1,25 @@
 {
- "as_of": "2026-12-23",
+ "as_of": "2026-12-24",
  "generator": "claude",
  "model": "claude-opus-5-5",
  "usage": {
   "requests": 1,
   "input_tokens": 2317,
-  "output_tokens": 434,
-  "usd": 0.0179,
+  "output_tokens": 555,
+  "usd": 0.0204,
   "models": [
    "claude-opus-5-5"
   ],
-  "month_to_date_usd": 0.4928
+  "month_to_date_usd": 0.5132
  },
- "headline": "Headline GPU indexes held flat over 7 days, but marketplace prices moved, led by B200's +20% jump.",
+ "headline": "Headline GPU indices held flat this week, but B200 marketplace prices jumped +20%.",
  "bullets": [
-  "B200's market index held at $8.50 with a +0% 7-day change, while its marketplace median rose +20% to $7.50, and RunPod Community Cloud was the cheapest provider at $5.98.",
-  "Marketplace segments diverged elsewhere: H200 rose +5% to $4.10, H100 SXM rose +1% to $3.05, A100 80GB SXM fell -3% to $1.26, and L40S fell -7% to $0.71.",
-  "MI300X offers the best price-performance of all 11 tracked GPUs at $3.62 per PFLOP-hour, ahead of B200 at $3.78.",
-  "H100 NVL carries the widest hyperscaler premium across tracked GPUs at +184%, while among headline GPUs H100 SXM stands at +137% with a $10.68 hyperscaler median versus $4.50 at neoclouds.",
-  "Hyperscaler and neocloud medians were unchanged at +0% over the past 7 days for every headline GPU shown."
+  "B200's market index sat at $8.50 (+0%) over 7 days, masking a +20% rise in its marketplace median to $7.50 while hyperscaler ($14.12) and neocloud ($8.50) medians were unchanged.",
+  "L40S marketplace pricing moved the other way, with its median down -4% to $0.72, while its $1.50 market index was flat at +0%.",
+  "MI300X offers the best price-performance of the 11 tracked GPUs at $3.62 per PFLOP-hour, ahead of B200 at $3.78.",
+  "H100 NVL carries the widest hyperscaler premium among tracked GPUs at +184%, while H100 SXM's hyperscaler median of $10.68 runs +137% over its $4.50 neocloud median.",
+  "RunPod Community Cloud is the cheapest provider for B200 ($5.98), H200 ($3.59) and H100 SXM ($2.69), while Vast.ai leads on A100 80GB SXM ($1.22) and L40S ($0.65)."
  ],
- "watch": "Watch whether B200's +20% marketplace climb toward its $8.50 neocloud median spreads into the neocloud and hyperscaler segments.",
+ "watch": "Whether the +20% jump in B200 marketplace pricing spreads to neocloud and hyperscaler medians, which held at +0% this week.",
  "fact_checked": true
 }

@@ -1,25 +1,25 @@
 {
- "as_of": "2026-12-24",
+ "as_of": "2026-12-25",
  "generator": "claude",
  "model": "claude-opus-5-5",
  "usage": {
   "requests": 1,
-  "input_tokens": 2317,
-  "output_tokens": 555,
-  "usd": 0.0204,
+  "input_tokens": 2313,
+  "output_tokens": 925,
+  "usd": 0.0278,
   "models": [
    "claude-opus-5-5"
   ],
-  "month_to_date_usd": 0.5132
+  "month_to_date_usd": 0.541
  },
- "headline": "Headline GPU indices held flat this week, but B200 marketplace prices jumped +20%.",
+ "headline": "Headline GPU indexes held flat this week, but B200 marketplace prices jumped +21%.",
  "bullets": [
-  "B200's market index sat at $8.50 (+0%) over 7 days, masking a +20% rise in its marketplace median to $7.50 while hyperscaler ($14.12) and neocloud ($8.50) medians were unchanged.",
-  "L40S marketplace pricing moved the other way, with its median down -4% to $0.72, while its $1.50 market index was flat at +0%.",
-  "MI300X offers the best price-performance of the 11 tracked GPUs at $3.62 per PFLOP-hour, ahead of B200 at $3.78.",
-  "H100 NVL carries the widest hyperscaler premium among tracked GPUs at +184%, while H100 SXM's hyperscaler median of $10.68 runs +137% over its $4.50 neocloud median.",
-  "RunPod Community Cloud is the cheapest provider for B200 ($5.98), H200 ($3.59) and H100 SXM ($2.69), while Vast.ai leads on A100 80GB SXM ($1.22) and L40S ($0.65)."
+  "The B200 market index was +0% over 7 days at $8.50, masking a +21% rise in its marketplace median to $7.55 while hyperscaler ($14.12) and neocloud ($8.50) medians held at +0%.",
+  "The other headline GPUs also posted +0% index changes, with only small marketplace moves: H100 SXM +1%, A100 80GB SXM -1% and L40S -1%.",
+  "MI300X offers the best price-performance of all tracked GPUs at $3.62 per PFLOP-hour, just ahead of B200 at $3.78, and its neocloud median of $2.92 compares with $6.75 at hyperscalers.",
+  "H100 NVL carries the widest hyperscaler premium of all tracked GPUs at +184%; among headline GPUs, H100 SXM shows +137% ($10.68 hyperscaler vs $4.50 neocloud).",
+  "The lowest provider medians come from marketplaces, including Vast.ai at $2.25 for H100 SXM and RunPod Community Cloud at $5.98 for B200."
  ],
- "watch": "Whether the +20% jump in B200 marketplace pricing spreads to neocloud and hyperscaler medians, which held at +0% this week.",
+ "watch": "Watch whether the +21% B200 marketplace increase spreads to neocloud and hyperscaler pricing, which held at +0% this week.",
  "fact_checked": true
 }

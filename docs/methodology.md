@@ -13,9 +13,11 @@ tell you.
   listed at $98.32/hr is recorded as $98.32 instance-hours *and* $12.29 per GPU-hour.
 - **Pricing types:** `on_demand` (the index) and `spot` (a separate series, from Azure,
   Google Cloud, CoreWeave and Hyperstack). Reserved and committed-use prices aren't published and aren't included.
-- **Frequency:** one collection per day, scheduled for 06:17 UTC. GitHub Actions often
-  starts scheduled jobs hours late, so most runs land between 10:00 and 16:00 UTC. The
-  collection date (UTC) is the observation date.
+- **Frequency:** one collection per UTC day. GitHub Actions often starts scheduled jobs
+  many hours late, so collection is triggered at 00:17, 08:17 and 16:17 UTC and later
+  triggers skip once the day has a successful run. The collection date (UTC) is the
+  observation date. 2026-12-01 has no observations: its single trigger started after
+  midnight, before the schedule was changed.
 
 ### GPUs tracked
 

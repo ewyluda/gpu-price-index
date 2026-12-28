@@ -16,8 +16,8 @@ tell you.
 - **Frequency:** one collection per UTC day. GitHub Actions often starts scheduled jobs
   many hours late, so collection is triggered at 00:17, 08:17 and 16:17 UTC and later
   triggers skip once the day has a successful run. The collection date (UTC) is the
-  observation date. 2026-12-01 has no observations: its single trigger started after
-  midnight, before the schedule was changed.
+  observation date. 2026-12-01 and 2026-12-14 have no observations: each day's single
+  trigger started after midnight, before the schedule was changed.
 
 ### GPUs tracked
 

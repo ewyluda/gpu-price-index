@@ -1,25 +1,25 @@
 {
- "as_of": "2026-12-28",
+ "as_of": "2026-12-29",
  "generator": "claude",
  "model": "claude-opus-5-5",
  "usage": {
   "requests": 1,
-  "input_tokens": 2316,
-  "output_tokens": 1161,
-  "usd": 0.0325,
+  "input_tokens": 2312,
+  "output_tokens": 407,
+  "usd": 0.0174,
   "models": [
    "claude-opus-5-5"
   ],
-  "month_to_date_usd": 0.6224
+  "month_to_date_usd": 0.6398
  },
- "headline": "H100 SXM marketplace prices fell -17% over 7 days while its market index held flat at $4.62.",
+ "headline": "Headline GPU market indexes held flat this week, but H100 SXM marketplace prices fell -16%.",
  "bullets": [
-  "H100 SXM's marketplace median is now $2.51 after a -17% weekly move, while its neocloud ($4.50) and hyperscaler ($10.68) medians were +0%.",
-  "The other headline GPU indexes were also flat at +0% over 7 days (B200 $8.50, H200 $5.40, MI300X $4.73, A100 80GB SXM $3.19, L40S $1.30), with only small marketplace moves of -1% on B200 and A100 80GB SXM and +2% on L40S.",
-  "L40S offers the best price-performance of the 11 tracked GPUs at $3.59 per PFLOP-hour, with MI300X at $3.62 and B200 at $3.78 close behind.",
-  "H100 NVL carries the widest hyperscaler premium of any tracked GPU at +184%; among headline GPUs, H100 SXM sits at +137% and B200 is the narrowest at +66%.",
-  "RunPod Community Cloud is the cheapest provider for B200 at $5.98 and H200 at $3.59, while Vast.ai leads on A100 80GB SXM at $1.12."
+  "H100 SXM's market index held at $4.62 (+0% over 7 days) while its marketplace median dropped -16% to $2.55, with Vast.ai cheapest at $2.40.",
+  "B200 and H200 were flat across every segment, with B200 indexed at $8.50 and H200 at $5.40, and RunPod Community Cloud cheapest for both at $5.98 and $3.59.",
+  "The L40S offers the best price-performance of all tracked GPUs at $3.59 per PFLOP-hour, with marketplace prices edging +1% to $0.64.",
+  "The H100 NVL carries the widest hyperscaler premium among tracked GPUs at +184%, while among the headline GPUs the H100 SXM shows +137% ($10.68 vs $4.50).",
+  "The A100 80GB SXM marketplace median slipped -1% to $1.22, and Vast.ai is cheapest at $0.98."
  ],
- "watch": "Watch whether H100 SXM's -17% marketplace drop starts pulling down its $4.50 neocloud median, which would move the $4.62 market index.",
+ "watch": "Watch whether the -16% drop in H100 SXM marketplace pricing spreads to neocloud or hyperscaler rates, which have held at +0%.",
  "fact_checked": true
 }

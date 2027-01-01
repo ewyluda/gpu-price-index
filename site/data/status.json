@@ -1,17 +1,17 @@
 {
  "latest": {
-  "collected_at": "2027-01-01T06:48:42+00:00",
+  "collected_at": "2027-01-01T16:40:17+00:00",
   "date": "2027-01-01",
   "observations": 645,
-  "ok": false,
+  "ok": true,
   "sources": [
    {
     "error": null,
     "id": "azure",
     "name": "Microsoft Azure",
     "ok": true,
-    "rows": 451,
-    "seconds": 0.63
+    "rows": 453,
+    "seconds": 0.56
    },
    {
     "error": null,
@@ -19,7 +19,7 @@
     "name": "AWS",
     "ok": true,
     "rows": 79,
-    "seconds": 0.35
+    "seconds": 0.28
    },
    {
     "error": null,
@@ -27,7 +27,7 @@
     "name": "Google Cloud",
     "ok": true,
     "rows": 25,
-    "seconds": 1.03
+    "seconds": 1.27
    },
    {
     "error": null,
@@ -35,7 +35,7 @@
     "name": "Oracle Cloud",
     "ok": true,
     "rows": 7,
-    "seconds": 0.71
+    "seconds": 0.69
    },
    {
     "error": null,
@@ -43,7 +43,7 @@
     "name": "CoreWeave",
     "ok": true,
     "rows": 12,
-    "seconds": 0.32
+    "seconds": 0.6
    },
    {
     "error": null,
@@ -51,7 +51,7 @@
     "name": "Nebius",
     "ok": true,
     "rows": 4,
-    "seconds": 1.25
+    "seconds": 0.51
    },
    {
     "error": null,
@@ -59,7 +59,7 @@
     "name": "Crusoe",
     "ok": true,
     "rows": 8,
-    "seconds": 0.31
+    "seconds": 0.45
    },
    {
     "error": null,
@@ -67,7 +67,7 @@
     "name": "Lambda",
     "ok": true,
     "rows": 16,
-    "seconds": 0.18
+    "seconds": 0.2
    },
    {
     "error": null,
@@ -75,7 +75,7 @@
     "name": "Hyperstack",
     "ok": true,
     "rows": 11,
-    "seconds": 0.68
+    "seconds": 0.73
    },
    {
     "error": null,
@@ -83,39 +83,31 @@
     "name": "RunPod",
     "ok": true,
     "rows": 20,
-    "seconds": 0.22
+    "seconds": 0.34
    },
    {
     "error": null,
     "id": "vast",
     "name": "Vast.ai",
     "ok": true,
-    "rows": 8,
-    "seconds": 1.69
+    "rows": 9,
+    "seconds": 1.46
    },
    {
     "error": null,
     "id": "lium",
     "name": "Lium",
     "ok": true,
-    "rows": 4,
-    "seconds": 0.21
+    "rows": 1,
+    "seconds": 0.18
    }
   ],
   "validation": {
-   "errors": [
-    "azure/Standard_ND96isr_H200_v5/switzerlandnorth: $0.01/GPU-hr outside [0.05, 100.0]",
-    "azure/Standard_ND96isr_H200_v5/switzerlandnorth: $0.002/GPU-hr outside [0.05, 100.0]"
-   ],
+   "errors": [],
    "warnings": []
   }
  },
  "recent": [
-  {
-   "date": "2026-12-03",
-   "ok": false,
-   "observations": 624
-  },
   {
    "date": "2026-12-04",
    "ok": true,
@@ -259,6 +251,11 @@
   {
    "date": "2027-01-01",
    "ok": false,
+   "observations": 645
+  },
+  {
+   "date": "2027-01-01",
+   "ok": true,
    "observations": 645
   }
  ]

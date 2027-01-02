@@ -1,25 +1,25 @@
 {
- "as_of": "2027-01-01",
+ "as_of": "2027-01-02",
  "generator": "claude",
  "model": "claude-opus-5-5",
  "usage": {
   "requests": 1,
   "input_tokens": 2313,
-  "output_tokens": 841,
-  "usd": 0.0261,
+  "output_tokens": 393,
+  "usd": 0.0171,
   "models": [
    "claude-opus-5-5"
   ],
-  "month_to_date_usd": 0.0458
+  "month_to_date_usd": 0.0629
  },
- "headline": "Headline indexes hold flat, but H100 SXM marketplace prices drop -16% in a week.",
+ "headline": "Headline GPU indexes held flat over 7 days while marketplace prices moved, led by L40S up +5%.",
  "bullets": [
-  "H100 SXM's market index shows +0% over 7 days, yet its marketplace median fell -16% to $2.55, with Vast.ai cheapest at $2.40.",
-  "Marketplace softness also hit A100 80GB SXM, down -7% to $1.19, and H200, down -3% to $3.95, while L40S marketplace rose +4% to $0.75.",
-  "Hyperscaler and neocloud medians held at +0% for the six headline GPUs, so recent moves are confined to the marketplace segment.",
-  "MI300X leads all tracked GPUs on price-performance at $3.62 per PFLOP-hour, ahead of B200 at $3.78.",
-  "H100 NVL has the widest hyperscaler premium of any tracked GPU at +184%; among headline GPUs, H100 SXM runs +137% ($10.68 vs $4.50 neocloud)."
+  "Market indexes for the headline GPUs showed +0% over 7 days, with hyperscaler and neocloud segments also at +0%.",
+  "Marketplace segments did move: L40S rose +5% and H100 SXM +1%, while A100 80GB SXM fell -4%, H200 -3% and B200 -1%.",
+  "MI300X offers the best price-performance of all 11 tracked GPUs at $3.62 per PFLOP-hour, ahead of B200 at $3.78.",
+  "H100 NVL carries the widest hyperscaler premium among tracked GPUs at +184%, versus +137% for H100 SXM and +66% for B200.",
+  "B200 indexes at $8.50, with a hyperscaler median of $14.12 against a marketplace median of $6.73 and a low of $5.98 at RunPod Community Cloud."
  ],
- "watch": "Whether the H100 SXM marketplace slide spreads to the neocloud segment, currently holding at $4.50.",
+ "watch": "Whether the A100 80GB SXM marketplace slide (-4%) and H200 marketplace dip (-3%) start pulling neocloud medians down from $2.30 and $5.40.",
  "fact_checked": true
 }
